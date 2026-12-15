@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 落地计划 · Agentic AI Engineering Framework</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 6 周试点 ============ -->
+<section class="slide" data-title="6 周试点：双 PoC + 路线图">
+  <header class="hd"><div class="kicker a"><b>06</b>落地计划</div><h2>6 周试点：1 个功能需求 + 1 个非功能需求，跑通闭环</h2></header>
+  <div class="bd">
+    <div class="gantt anim" style="--d:0">
+      <div></div><div class="gw">W1</div><div class="gw">W2</div><div class="gw">W3</div><div class="gw">W4</div><div class="gw">W5</div><div class="gw">W6</div>
+      <div class="gl c-blue"><svg class="ic"><use href="#i-book"/></svg><b>调研 · WoW v0.1</b></div>
+      <div class="gb c-blue" style="grid-column:2 / span 2">W1–2<i>M1 WoW + 模型规范</i></div>
+      <div class="gl c-teal"><svg class="ic"><use href="#i-loop"/></svg><b>工程底座 + gh-aw 闭环</b></div>
+      <div class="gb c-teal" style="grid-column:3 / span 3">W2–4<i>M2 底座就绪</i></div>
+      <div class="gl c-purple"><svg class="ic"><use href="#i-target"/></svg><b>双 PoC 端到端</b></div>
+      <div class="gb c-purple" style="grid-column:5 / span 2">W4–5<i>M3 闭环完成</i></div>
+      <div class="gl c-amber"><svg class="ic"><use href="#i-chart"/></svg><b>评估与推广建议</b></div>
+      <div class="gb c-amber" style="grid-column:7 / span 1">W6<i>M4</i></div>
+    </div>
+    <div class="grow anim" style="--d:1;display:flex;align-items:center">
+      <svg class="dg" viewBox="0 0 1740 366">
+        <defs>
+          <linearGradient id="g06a" x1="0" x2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#115e59"/></linearGradient>
+          <linearGradient id="g06b" x1="0" x2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+        </defs>
+        <g class="fade" style="--d:2">
+          <rect x="0" y="10" width="310" height="130" rx="18" fill="url(#g06a)"/>
+          <text x="24" y="48" font-size="15" fill="#ccfbf1">PoC 1 · 功能需求</text>
+          <text x="24" y="86" font-size="27" class="w">影像距离测量</text>
+          <text x="24" y="118" font-size="15" fill="#ccfbf1">临床需求是否被正确实现</text>
+          <g font-size="17" font-weight="700">
+            <rect x="340" y="40" width="214" height="70" rx="35" class="n"/><use href="#i-doc" x="358" y="62" width="26" height="26" class="u" color="#a9c8ff"/><text x="394" y="81" class="t">需求与精度</text>
+            <rect x="576" y="40" width="214" height="70" rx="35" class="na"/><rect x="-10" y="-10" width="20" height="20" class="gate" transform="translate(610 75) rotate(45)"/><text x="634" y="81" class="ta">G1 临床确认</text>
+            <rect x="812" y="40" width="214" height="70" rx="35" class="nb"/><use href="#i-code" x="830" y="62" width="26" height="26" class="u" color="#a9c8ff"/><text x="866" y="81" class="t">TDD 开发 + 单测</text>
+            <rect x="1048" y="40" width="214" height="70" rx="35" class="nt"/><use href="#i-loop" x="1066" y="62" width="26" height="26" class="u" color="#8eeadc"/><text x="1102" y="81" class="t">gh-aw UI 测试</text>
+            <rect x="1284" y="40" width="214" height="70" rx="35" class="np"/><use href="#i-ruler" x="1302" y="62" width="26" height="26" class="u" color="#d3c6fd"/><text x="1338" y="81" class="t">标准数据验证</text>
+            <rect x="1520" y="40" width="214" height="70" rx="35" class="na"/><rect x="-10" y="-10" width="20" height="20" class="gate" transform="translate(1554 75) rotate(45)"/><text x="1578" y="81" class="ta">G4 验收</text>
+          </g>
+          <g class="l"><path d="M554 75h18" marker-end="url(#ah)"/><path d="M790 75h18" marker-end="url(#ah)"/><path d="M1026 75h18" marker-end="url(#ah)"/><path d="M1262 75h18" marker-end="url(#ah)"/><path d="M1498 75h18" marker-end="url(#ah)"/></g>
+          <circle cx="1250" cy="42" r="15" fill="#fbbf24"/><use href="#i-bug" x="1240" y="32" width="20" height="20" class="u" color="#1f1300"/>
+        </g>
+        <g class="fade" style="--d:3">
+          <rect x="0" y="180" width="310" height="130" rx="18" fill="url(#g06b)"/>
+          <text x="24" y="218" font-size="15" fill="#ede9fe">PoC 2 · 非功能需求</text>
+          <text x="24" y="256" font-size="27" class="w">访问控制（安全）</text>
+          <text x="24" y="288" font-size="15" fill="#ede9fe">安全缺陷能否自动闭环</text>
+          <g font-size="17" font-weight="700">
+            <rect x="340" y="210" width="214" height="70" rx="35" class="n"/><use href="#i-lock" x="358" y="232" width="26" height="26" class="u" color="#a9c8ff"/><text x="394" y="251" class="t">权限需求</text>
+            <rect x="576" y="210" width="214" height="70" rx="35" class="na"/><rect x="-10" y="-10" width="20" height="20" class="gate" transform="translate(610 245) rotate(45)"/><text x="634" y="251" class="ta">威胁建模 · G2</text>
+            <rect x="812" y="210" width="214" height="70" rx="35" class="nb"/><use href="#i-code" x="830" y="232" width="26" height="26" class="u" color="#a9c8ff"/><text x="866" y="251" class="t">TDD 开发 + 单测</text>
+            <rect x="1048" y="210" width="214" height="70" rx="35" class="np"/><use href="#i-shield" x="1066" y="232" width="26" height="26" class="u" color="#d3c6fd"/><text x="1102" y="251" class="t">CodeQL · Cybeats</text>
+            <rect x="1284" y="210" width="214" height="70" rx="35" class="nt"/><use href="#i-loop" x="1302" y="232" width="26" height="26" class="u" color="#8eeadc"/><text x="1338" y="251" class="t">越权测试 · 闭环</text>
+            <rect x="1520" y="210" width="214" height="70" rx="35" class="ng"/><use href="#i-check" x="1538" y="232" width="26" height="26" class="u" color="#a7f3c4"/><text x="1574" y="251" class="t">汇总安全证据</text>
+          </g>
+          <g class="l"><path d="M554 245h18" marker-end="url(#ah)"/><path d="M790 245h18" marker-end="url(#ah)"/><path d="M1026 245h18" marker-end="url(#ah)"/><path d="M1262 245h18" marker-end="url(#ah)"/><path d="M1498 245h18" marker-end="url(#ah)"/></g>
+          <circle cx="1486" cy="212" r="15" fill="#fbbf24"/><use href="#i-bug" x="1476" y="202" width="20" height="20" class="u" color="#1f1300"/>
+        </g>
+        <g class="fade" style="--d:4">
+          <circle cx="355" cy="348" r="15" fill="#fbbf24"/><use href="#i-bug" x="345" y="338" width="20" height="20" class="u" color="#1f1300"/>
+          <text x="380" y="354" font-size="17" class="s">在隔离分支<tspan class="ta" font-weight="700">植入已知缺陷</tspan> —— 证明闭环真的能发现问题；先用现有 gh-aw PoC（6 个预置缺陷）热身</text>
+        </g>
+      </svg>
+    </div>
+    <div class="chips anim" style="--d:3"><span class="lbl" style="color:var(--faint)">交付物</span><span class="chip">WoW v1.0</span><span class="chip">模型与思考等级规范</span><span class="chip c">核心文档规范</span><span class="chip t">gh-aw 缺陷闭环</span><span class="chip p">单测与安全规范</span><span class="chip t">项目模板：AGENTS.md + 核心文档 + 公共 Skills</span><span class="chip a">评估报告</span></div>
+  </div>
+</section>
+
+<!-- ============ 需要的支持与决策 ============ -->
+<section class="slide" data-title="需要的支持与决策">
+  <header class="hd"><div class="kicker a"><b>06</b>落地计划</div><h2>需要的支持与决策</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f14 c-amber anim" style="--d:0">
+        <div class="pn-h"><svg class="ic"><use href="#i-flag"/></svg>需要的支持</div>
+        <div class="grid g3 grow" style="grid-auto-rows:1fr">
+          <div class="tile v c-amber"><i class="no">01</i><div class="ico"><svg class="ic"><use href="#i-flag"/></svg></div><b>批准试点</b><span>6 周计划与投入人员</span></div>
+          <div class="tile v c-blue"><i class="no">02</i><div class="ico"><svg class="ic"><use href="#i-target"/></svg></div><b>确认 PoC 需求</b><span>影像测量 + 访问控制</span></div>
+          <div class="tile v c-purple"><i class="no">03</i><div class="ico"><svg class="ic"><use href="#i-users"/></svg></div><b>跨职能参与门禁</b><span>临床 · QA/RA · Security · PO</span></div>
+          <div class="tile v c-teal"><i class="no">04</i><div class="ico"><svg class="ic"><use href="#i-terminal"/></svg></div><b>工具与平台</b><span>Copilot · gh-aw · CodeQL · Cybeats</span></div>
+          <div class="tile v c-cyan"><i class="no">05</i><div class="ico"><svg class="ic"><use href="#i-db"/></svg></div><b>环境与数据</b><span>隔离环境 · 合成数据 · Windows Runner</span></div>
+          <div class="tile v c-green"><i class="no">06</i><div class="ico"><svg class="ic"><use href="#i-book"/></svg></div><b>治理授权</b><span>WoW 维护小组 · 存量文档清理</span></div>
+        </div>
+      </div>
+      <div class="pn f1 c-blue anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-chart"/></svg>W6 用数据决策<small>同一需求 · 对比基线与多 Agent 方案</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 600 600">
+            <g class="fade" style="--d:2">
+              <rect x="10" y="10" width="280" height="96" rx="16" class="nt"/><circle cx="56" cy="58" r="26" fill="#0f766e"/><use href="#i-down" x="42" y="44" width="28" height="28" class="u" color="#fff"/>
+              <text x="96" y="52" font-size="21" class="t">验收周期</text><text x="96" y="80" font-size="15" class="s">需求 → 最终验收</text>
+              <rect x="310" y="10" width="280" height="96" rx="16" class="nt"/><circle cx="356" cy="58" r="26" fill="#0f766e"/><use href="#i-down" x="342" y="44" width="28" height="28" class="u" color="#fff"/>
+              <text x="396" y="52" font-size="21" class="t">人工投入</text><text x="396" y="80" font-size="15" class="s">含返工的总工时</text>
+              <rect x="10" y="122" width="280" height="96" rx="16" class="ng"/><circle cx="56" cy="170" r="26" fill="#15803d"/><use href="#i-up" x="42" y="156" width="28" height="28" class="u" color="#fff"/>
+              <text x="96" y="164" font-size="21" class="t">首次通过率</text><text x="96" y="192" font-size="15" class="s">首次验收即通过</text>
+              <rect x="310" y="122" width="280" height="96" rx="16" class="nt"/><circle cx="356" cy="170" r="26" fill="#0f766e"/><use href="#i-down" x="342" y="156" width="28" height="28" class="u" color="#fff"/>
+              <text x="396" y="164" font-size="21" class="t">返工比例</text><text x="396" y="192" font-size="15" class="s">返工工时占比</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <line x1="300" y1="226" x2="300" y2="276" class="l" marker-end="url(#ah)"/>
+              <rect x="-50" y="-50" width="100" height="100" rx="10" class="gate" transform="translate(300 340) rotate(45)"/>
+              <text x="300" y="334" text-anchor="middle" font-size="19" font-weight="800" fill="#1f1300">W6</text>
+              <text x="300" y="360" text-anchor="middle" font-size="17" font-weight="800" fill="#1f1300">达标？</text>
+              <path d="M250 392L110 466" class="lg" marker-end="url(#ahg)"/>
+              <path d="M300 412V466" class="la" marker-end="url(#aha)"/>
+              <path d="M350 392L490 466" class="lr" style="stroke-dasharray:none" marker-end="url(#ahr)"/>
+            </g>
+            <g class="fade" style="--d:4" text-anchor="middle">
+              <rect x="20" y="472" width="170" height="104" rx="16" class="ng"/><use href="#i-zap" x="91" y="484" width="28" height="28" class="u" color="#4ade80"/><text x="105" y="538" font-size="21" class="t">扩大试点</text><text x="105" y="562" font-size="14" class="s">达标</text>
+              <rect x="215" y="472" width="170" height="104" rx="16" class="na"/><use href="#i-sliders" x="286" y="484" width="28" height="28" class="u" color="#fbbf24"/><text x="300" y="538" font-size="21" class="t">调整方案</text><text x="300" y="562" font-size="14" class="s">部分达标</text>
+              <rect x="410" y="472" width="170" height="104" rx="16" class="nr"/><use href="#i-ban" x="481" y="484" width="28" height="28" class="u" color="#f87171"/><text x="495" y="538" font-size="21" class="t">停止</text><text x="495" y="562" font-size="14" class="s">未达标</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="take hero anim" style="--d:3"><svg class="ic"><use href="#i-flag"/></svg><span>建议决策：批准 6 周试点，确认试点项目与两个 PoC 需求 —— <em>W1 即可启动</em></span></div>
+  </div>
+</section>
+
+</div></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 质量与安全 · Agentic AI Engineering Framework</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 单元测试与质量门禁 ============ -->
+<section class="slide" data-title="单元测试与质量门禁">
+  <header class="hd"><div class="kicker p"><b>05</b>质量与安全 · 任务 ③</div><h2>单元测试：从需求推导测试，质量门禁强制执行</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f1 c-purple anim" style="--d:0">
+        <div class="pn-h"><svg class="ic"><use href="#i-loop"/></svg>SDD + TDD</div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 520 600">
+            <g class="fade" style="--d:1">
+              <rect x="60" y="0" width="400" height="64" rx="16" class="na"/>
+              <use href="#i-doc" x="84" y="16" width="32" height="32" class="u" color="#fbbf24"/>
+              <text x="276" y="40" text-anchor="middle" font-size="20" class="t">批准的规格 · 验收标准</text>
+              <line x1="260" y1="64" x2="260" y2="106" class="la" marker-end="url(#aha)"/>
+            </g>
+            <g class="fade" style="--d:2">
+              <circle cx="260" cy="290" r="130" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>
+              <path d="M308.7 169.5A130 130 0 0 1 388.7 308.1" class="lg" marker-end="url(#ahg)"/>
+              <path d="M340 392.4A130 130 0 0 1 180 392.4" class="lb" marker-end="url(#ahb)"/>
+              <path d="M131.3 308.1A130 130 0 0 1 211.3 169.5" class="lr" style="stroke-dasharray:none" marker-end="url(#ahr)"/>
+              <text x="260" y="302" text-anchor="middle" font-size="36" class="t num">TDD</text>
+              <circle cx="260" cy="160" r="46" fill="#b91c1c"/><text x="260" y="167" text-anchor="middle" font-size="19" class="w">RED</text>
+              <circle cx="372.6" cy="355" r="46" fill="#15803d"/><text x="372.6" y="362" text-anchor="middle" font-size="18" class="w">GREEN</text>
+              <circle cx="147.4" cy="355" r="46" fill="#2563eb"/><text x="147.4" y="361" text-anchor="middle" font-size="14" class="w">REFACTOR</text>
+              <text x="318" y="128" font-size="17" class="tr">先写会失败的测试</text>
+              <text x="420" y="438" text-anchor="middle" font-size="17" class="tg">实现，让测试通过</text>
+              <text x="100" y="438" text-anchor="middle" font-size="17" class="tb">重构并重新验证</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <line x1="260" y1="466" x2="260" y2="500" class="lp" marker-end="url(#ahp)"/>
+              <rect x="60" y="506" width="400" height="64" rx="16" class="np"/>
+              <use href="#i-eye" x="84" y="522" width="32" height="32" class="u" color="#d3c6fd"/>
+              <text x="276" y="546" text-anchor="middle" font-size="20" class="t">独立验证 · 覆盖率 · 回归</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="pn f1 c-blue anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-layers"/></svg>测试分层</div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 520 600">
+            <g class="fade" style="--d:2" text-anchor="middle">
+              <polygon points="200,10 320,10 355.6,106 164.4,106" fill="rgba(251,191,36,.2)" stroke="#fbbf24" stroke-width="1.6"/>
+              <polygon points="161.4,114 358.6,114 394.2,210 125.8,210" fill="rgba(167,139,250,.2)" stroke="#a78bfa" stroke-width="1.6"/>
+              <polygon points="122.8,218 397.2,218 432.8,314 87.2,314" fill="rgba(56,213,240,.16)" stroke="#38d5f0" stroke-width="1.6"/>
+              <polygon points="84.2,322 435.8,322 471.4,418 48.6,418" fill="rgba(91,155,255,.18)" stroke="#5b9bff" stroke-width="1.6"/>
+              <polygon points="45.6,426 474.4,426 510,522 10,522" fill="rgba(74,222,128,.2)" stroke="#4ade80" stroke-width="1.6"/>
+              <text x="260" y="58" font-size="18" class="t">系统与临床验证</text><text x="260" y="84" font-size="14" class="ta">人工主导</text>
+              <text x="260" y="162" font-size="19" class="t">视觉 / 探索测试</text><text x="260" y="188" font-size="15" class="tp">多模态 · gh-aw</text>
+              <text x="260" y="266" font-size="19" class="t">UI / E2E 测试</text><text x="260" y="292" font-size="15" class="tc">Playwright</text>
+              <text x="260" y="370" font-size="19" class="t">集成 / API 测试</text><text x="260" y="396" font-size="15" class="tb">接口契约</text>
+              <text x="260" y="474" font-size="21" class="t">单元测试</text><text x="260" y="500" font-size="15" class="tg">数量最多 · 最快 · 最稳定</text>
+            </g>
+            <text x="260" y="566" text-anchor="middle" font-size="15" class="f">指导分层，不代表固定比例</text>
+            <text x="260" y="590" text-anchor="middle" font-size="15" class="f">医疗产品的系统与临床验证不能被弱化</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pn f1 c-green anim" style="--d:2">
+        <div class="pn-h"><svg class="ic"><use href="#i-gauge"/></svg>质量门禁<small>建议试点门槛</small></div>
+        <div class="gates">
+          <div class="c-green"><b>100%</b><span>必须执行的单元测试通过</span></div>
+          <div class="c-teal"><b>≥ 80%</b><span>新增 / 修改代码覆盖率</span></div>
+          <div class="c-cyan"><b>不下降</b><span>整体代码覆盖率</span></div>
+          <div class="c-red"><b>0</b><span>未处理的高危漏洞<small>CodeQL · Cybeats</small></span></div>
+          <div class="c-amber"><b>100%</b><span>试点需求可追溯到测试</span></div>
+        </div>
+        <div class="note">80% 为建议工程指标，并非 IEC 62304 统一门槛；可用变异测试检验测试是否有效。</div>
+      </div>
+    </div>
+    <div class="take bad anim" style="--d:3"><svg class="ic"><use href="#i-ban"/></svg><span>禁止为了通过而 <em>删除测试 · 跳过测试 · 弱化断言</em> —— 测试变更须单独说明并人工 Review</span></div>
+  </div>
+</section>
+
+<!-- ============ 网络安全与合规 ============ -->
+<section class="slide" data-title="网络安全：CodeQL + Cybeats">
+  <header class="hd"><div class="kicker p"><b>05</b>质量与安全 · 任务 ③</div><h2>网络安全：CodeQL + Cybeats 内建于流程，而不是最后扫一次</h2></header>
+  <div class="bd">
+    <div class="anim" style="--d:0">
+      <svg class="dg" viewBox="0 0 1740 150">
+        <g stroke="#a78bfa" stroke-width="1.6">
+          <polygon points="0,0 405,0 435,75 405,150 0,150" fill="rgba(167,139,250,.08)"/>
+          <polygon points="437,0 842,0 872,75 842,150 437,150 467,75" fill="rgba(167,139,250,.14)"/>
+          <polygon points="874,0 1279,0 1309,75 1279,150 874,150 904,75" fill="rgba(167,139,250,.2)"/>
+          <polygon points="1311,0 1716,0 1740,75 1716,150 1311,150 1341,75" fill="rgba(167,139,250,.26)"/>
+        </g>
+        <g class="fade" style="--d:1">
+          <circle cx="80" cy="75" r="34" fill="#4c1d95"/><use href="#i-target" x="62" y="57" width="36" height="36" class="u" color="#fff"/>
+          <text x="132" y="66" font-size="23" class="t"><tspan class="f num" font-size="18">01 </tspan>需求与设计</text><text x="132" y="98" font-size="17" class="s">安全需求 · 威胁建模</text>
+          <circle cx="527" cy="75" r="34" fill="#5b21b6"/><use href="#i-code" x="509" y="57" width="36" height="36" class="u" color="#fff"/>
+          <text x="579" y="66" font-size="23" class="t"><tspan class="f num" font-size="18">02 </tspan>编码与 PR</text><text x="579" y="98" font-size="17" class="tp" font-weight="700">CodeQL 源码扫描 · PR 门禁</text>
+          <circle cx="964" cy="75" r="34" fill="#6d28d9"/><use href="#i-box" x="946" y="57" width="36" height="36" class="u" color="#fff"/>
+          <text x="1016" y="66" font-size="23" class="t"><tspan class="f num" font-size="18">03 </tspan>依赖与构建</text><text x="1016" y="98" font-size="17" class="tp" font-weight="700">Cybeats SBOM · 组件漏洞</text>
+          <circle cx="1401" cy="75" r="34" fill="#7c3aed"/><use href="#i-shield" x="1383" y="57" width="36" height="36" class="u" color="#fff"/>
+          <text x="1453" y="66" font-size="23" class="t"><tspan class="f num" font-size="18">04 </tspan>测试验证</text><text x="1453" y="98" font-size="17" class="s">安全回归 · 越权测试</text>
+        </g>
+      </svg>
+    </div>
+    <div class="row grow">
+      <div class="pn f14 c-purple anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-search"/></svg>扫描结果处理闭环<small>工具发现 · AI 分析 · 人确认</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 950 450">
+            <g class="fade" style="--d:2">
+              <rect x="0" y="20" width="210" height="90" rx="14" class="n"/><text x="105" y="58" text-anchor="middle" font-size="20" class="t">自动扫描</text><text x="105" y="86" text-anchor="middle" font-size="15" class="s">CodeQL · Cybeats</text>
+              <line x1="210" y1="65" x2="256" y2="65" class="l" marker-end="url(#ah)"/>
+              <rect x="262" y="20" width="220" height="90" rx="14" class="nb"/><use href="#i-spark" x="278" y="34" width="26" height="26" class="u" color="#a9c8ff"/><text x="382" y="58" text-anchor="middle" font-size="20" class="t">AI 分析</text><text x="372" y="86" text-anchor="middle" font-size="15" class="s">误报 · 可达性 · 影响</text>
+              <line x1="482" y1="65" x2="538" y2="65" class="l" marker-end="url(#ah)"/>
+              <rect x="-33" y="-33" width="66" height="66" rx="6" class="gate" transform="translate(590 65) rotate(45)"/>
+              <text x="590" y="71" text-anchor="middle" font-size="15" font-weight="800" fill="#1f1300">真实风险?</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <line x1="637" y1="65" x2="694" y2="65" class="lg" marker-end="url(#ahg)"/><text x="664" y="54" text-anchor="middle" font-size="16" class="tg" font-weight="700">是</text>
+              <rect x="700" y="20" width="250" height="90" rx="14" class="nr"/><use href="#i-lock" x="716" y="34" width="26" height="26" class="u" color="#fdb4b4"/><text x="835" y="58" text-anchor="middle" font-size="20" class="t">受限缺陷单</text><text x="825" y="86" text-anchor="middle" font-size="15" class="s">私有仓库 / TFS Bugs</text>
+              <line x1="825" y1="110" x2="825" y2="164" class="l" marker-end="url(#ah)"/>
+              <rect x="700" y="170" width="250" height="90" rx="14" class="ng"/><use href="#i-git" x="716" y="184" width="26" height="26" class="u" color="#a7f3c4"/><text x="835" y="208" text-anchor="middle" font-size="20" class="t">修复 PR</text><text x="825" y="236" text-anchor="middle" font-size="15" class="s">安全回归测试 · 人工 Review</text>
+              <line x1="590" y1="112" x2="600" y2="164" class="l" marker-end="url(#ah)"/><text x="612" y="146" font-size="16" class="s" font-weight="700">否</text>
+              <rect x="520" y="170" width="160" height="90" rx="14" class="n"/><text x="600" y="208" text-anchor="middle" font-size="20" class="t">记录理由</text><text x="600" y="236" text-anchor="middle" font-size="15" class="s">误报 · 可审计</text>
+              <path d="M562 92C500 120 400 128 390 164" class="la" marker-end="url(#aha)"/><rect x="434" y="110" width="68" height="28" rx="14" fill="#0d121b"/><text x="468" y="130" text-anchor="middle" font-size="16" class="ta" font-weight="700">不确定</text>
+              <rect x="300" y="170" width="180" height="90" rx="14" class="na"/><text x="390" y="208" text-anchor="middle" font-size="20" class="t">人工安全审核</text><text x="390" y="236" text-anchor="middle" font-size="15" class="s">Security 确认</text>
+              <path d="M825 260V296H105V116" class="lp" marker-end="url(#ahp)"/>
+              <rect x="400" y="282" width="150" height="28" rx="14" fill="#0d121b"/><text x="475" y="302" text-anchor="middle" font-size="16" class="tp" font-weight="700">修复后复扫</text>
+            </g>
+            <g class="fade" style="--d:4">
+              <rect x="0" y="330" width="950" height="76" rx="16" class="nr"/>
+              <use href="#i-ban" x="22" y="349" width="38" height="38" class="u" color="#f87171"/>
+              <text x="78" y="362" font-size="20" class="t">PR 安全门禁：Critical / High 未解决 → 阻断合并</text>
+              <text x="78" y="390" font-size="16" class="s">例外须正式风险审批，记录理由与有效期限 —— AI 不能自我批准</text>
+              <text x="475" y="442" text-anchor="middle" font-size="16" class="s">敏感漏洞只进受限渠道，不进公开 Issue</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="pn f1 c-red anim" style="--d:2">
+        <div class="pn-h"><svg class="ic"><use href="#i-alert"/></svg>AI 自身的安全</div>
+        <div class="grid g2 grow" style="grid-auto-rows:1fr">
+          <div class="tile sm c-blue"><div class="ico"><svg class="ic"><use href="#i-chip"/></svg></div><div><b>只用批准的模型</b><span>防止源码外泄</span></div></div>
+          <div class="tile sm c-teal"><div class="ico"><svg class="ic"><use href="#i-db"/></svg></div><div><b>合成 / 脱敏数据</b><span>不用真实患者数据</span></div></div>
+          <div class="tile sm c-amber"><div class="ico"><svg class="ic"><use href="#i-key"/></svg></div><div><b>最小权限</b><span>只读 + Safe Outputs</span></div></div>
+          <div class="tile sm c-red"><div class="ico"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>外部内容不可信</b><span>防 Prompt Injection</span></div></div>
+          <div class="tile sm c-purple"><div class="ico"><svg class="ic"><use href="#i-ban"/></svg></div><div><b>不碰生产环境</b><span>无生产凭证</span></div></div>
+          <div class="tile sm c-green"><div class="ico"><svg class="ic"><use href="#i-users"/></svg></div><div><b>不能自我批准</b><span>独立审核 + 人工审批</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="take anim" style="--d:3"><svg class="ic"><use href="#i-book"/></svg><span>合规证据随流程自动沉淀</span>
+      <div class="chips" style="margin-left:auto"><span class="chip p">IEC 62304</span><span class="chip p">ISO 14971</span><span class="chip p">ISO 13485</span><span class="chip p">IEC 81001-5-1</span><span class="chip p">IEC 62366-1</span><span class="chip p">FDA Cybersecurity</span></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

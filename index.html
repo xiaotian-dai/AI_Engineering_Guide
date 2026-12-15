@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Engineering Framework</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 封面 ============ -->
+<section class="slide cover" data-title="封面">
+  <svg class="cv-art" viewBox="0 0 900 900" aria-hidden="true">
+    <defs>
+      <linearGradient id="cvA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
+      <radialGradient id="cvB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2563eb" stop-opacity=".45"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+      <g id="cvDoc"><path d="M-13 -17h17l9 9v25h-26z" fill="#0b2233" stroke="#2dd4bf" stroke-width="1.8"/><path d="M4 -17v9h9" fill="none" stroke="#2dd4bf" stroke-width="1.8"/><text y="9" text-anchor="middle" font-size="9" font-weight="800" fill="#8eeadc">MD</text></g>
+    </defs>
+    <circle cx="450" cy="450" r="440" fill="url(#cvB)"/>
+    <g fill="none" stroke="url(#cvA)">
+      <circle cx="450" cy="450" r="410" stroke-width="1" opacity=".2"/>
+      <circle cx="450" cy="450" r="300" stroke-width="2.2" opacity=".6"/>
+      <circle cx="450" cy="450" r="205" stroke-width="1.5" opacity=".45" stroke-dasharray="3 9"/>
+      <circle cx="450" cy="450" r="130" stroke-width="2" opacity=".75"/>
+    </g>
+    <g stroke="#60a5fa" stroke-opacity=".3" stroke-width="1.2">
+      <line x1="450" y1="320" x2="450" y2="188"/><line x1="562.6" y1="385" x2="676.9" y2="319"/>
+      <line x1="562.6" y1="515" x2="676.9" y2="581"/><line x1="450" y1="580" x2="450" y2="712"/>
+      <line x1="337.4" y1="515" x2="223.1" y2="581"/><line x1="337.4" y1="385" x2="223.1" y2="319"/>
+    </g>
+    <use href="#cvDoc" x="552.5" y="272.5"/><use href="#cvDoc" x="655" y="450"/><use href="#cvDoc" x="552.5" y="627.5"/>
+    <use href="#cvDoc" x="347.5" y="627.5"/><use href="#cvDoc" x="245" y="450"/><use href="#cvDoc" x="347.5" y="272.5"/>
+    <g fill="#f59e0b">
+      <rect x="-8" y="-8" width="16" height="16" rx="2" transform="translate(600 190.2) rotate(45)"/>
+      <rect x="-8" y="-8" width="16" height="16" rx="2" transform="translate(750 450) rotate(45)"/>
+      <rect x="-8" y="-8" width="16" height="16" rx="2" transform="translate(600 709.8) rotate(45)"/>
+      <rect x="-8" y="-8" width="16" height="16" rx="2" transform="translate(300 190.2) rotate(45)"/>
+    </g>
+    <g font-size="19" font-weight="700" fill="#fff" text-anchor="middle">
+      <circle cx="450" cy="150" r="38" fill="#0c1d3f" stroke="url(#cvA)" stroke-width="2"/><text x="450" y="157">需求</text>
+      <circle cx="709.8" cy="300" r="38" fill="#0c1d3f" stroke="url(#cvA)" stroke-width="2"/><text x="709.8" y="307">设计</text>
+      <circle cx="709.8" cy="600" r="38" fill="#0c1d3f" stroke="url(#cvA)" stroke-width="2"/><text x="709.8" y="607">开发</text>
+      <circle cx="450" cy="750" r="38" fill="#0c1d3f" stroke="url(#cvA)" stroke-width="2"/><text x="450" y="757">测试</text>
+      <circle cx="190.2" cy="600" r="38" fill="#0c1d3f" stroke="url(#cvA)" stroke-width="2"/><text x="190.2" y="607">安全</text>
+      <circle cx="190.2" cy="300" r="38" fill="#0c1d3f" stroke="url(#cvA)" stroke-width="2"/><text x="190.2" y="307">验证</text>
+    </g>
+    <circle cx="450" cy="450" r="98" fill="#081634" stroke="url(#cvA)" stroke-width="2.5"/>
+    <text x="450" y="444" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">Native Model</text>
+    <text x="450" y="474" text-anchor="middle" font-size="14.5" fill="#9cc3ff" letter-spacing="1">+ SKILLS · CORE DOCS</text>
+    <text x="450" y="496" text-anchor="middle" font-size="13" fill="#7fa6d9" letter-spacing="1">HUMAN-GATED</text>
+    <g transform="translate(300 868)"><use href="#cvDoc" x="0" y="0" transform="scale(.8)"/><text x="18" y="6" font-size="17" fill="#8eeadc">核心文档即上下文</text></g>
+    <g transform="translate(560 868)"><rect x="-8" y="-8" width="16" height="16" rx="2" fill="#f59e0b" transform="rotate(45)"/><text x="18" y="6" font-size="17" fill="#f8cf7c">人工质量门禁 Human Gates</text></g>
+  </svg>
+  <div class="cv-main">
+    <div class="cv-org">AI ENGINEERING · WAY OF WORKING</div>
+    <h1>Agentic AI<br>Engineering Framework</h1>
+    <div class="cv-cn">AI 驱动的研发工程化方案</div>
+    <div class="cv-tag">原生通用模型 + 可选 Skills + 少而稳的核心文档，贯穿需求、设计、开发、测试与文档<br><span>From AI-Assisted Coding to Quality-Driven Agentic Delivery</span></div>
+    <div class="cv-chips">
+      <span>Native Model · 原生模型</span><span>Right Model · 选对模型</span><span>Decoupled · 去中心化</span>
+      <span>Minimal Docs · 少而稳</span><span>Quality First · 质量前置</span><span>Human-Gated · 人工门禁</span>
+    </div>
+  </div>
+  <div class="cv-foot"><span>内部汇报</span><i></i><span>2026 年 12 月</span><span class="hint">← → 翻页 · F11 全屏 · O 总览 · ? 帮助</span></div>
+</section>
+
+<!-- ============ 目录 ============ -->
+<section class="slide" data-title="汇报目录">
+  <header class="hd"><div class="kicker"><b>AGENDA</b>汇报目录</div><h2>从问题到方案，从方案到试点</h2></header>
+  <div class="bd">
+    <div class="jr">
+      <a class="jr-s c-red anim" style="--d:0" href="01-challenges.html#1"><div class="jr-i"><svg class="ic"><use href="#i-alert"/></svg><i class="jr-n">01</i></div><b>现状与挑战</b><small>原型快 ≠ 交付快</small><span class="chip k">背景</span></a>
+      <a class="jr-s c-blue anim" style="--d:1" href="02-solution.html#1"><div class="jr-i"><svg class="ic"><use href="#i-spark"/></svg><i class="jr-n">02</i></div><b>核心方案</b><small>原生模型 + 可选 Skills</small><span class="chip">任务 ① 顶层 WoW</span></a>
+      <a class="jr-s c-cyan anim" style="--d:2" href="03-governance.html#1"><div class="jr-i"><svg class="ic"><use href="#i-book"/></svg><i class="jr-n">03</i></div><b>工程治理</b><small>文档 · 质量前置 · 模型</small><span class="chip c">任务 ① 顶层 WoW</span></a>
+      <a class="jr-s c-teal anim" style="--d:3" href="04-defect-loop.html#1"><div class="jr-i"><svg class="ic"><use href="#i-loop"/></svg><i class="jr-n">04</i></div><b>缺陷闭环</b><small>测试 → Issue → 修复 → 复测</small><span class="chip t">任务 ② 缺陷闭环</span></a>
+      <a class="jr-s c-purple anim" style="--d:4" href="05-quality-security.html#1"><div class="jr-i"><svg class="ic"><use href="#i-shield"/></svg><i class="jr-n">05</i></div><b>质量与安全</b><small>单测 · CodeQL · Cybeats</small><span class="chip p">任务 ③ 单测与安全</span></a>
+      <a class="jr-s c-amber anim" style="--d:5" href="06-pilot.html#1"><div class="jr-i"><svg class="ic"><use href="#i-flag"/></svg><i class="jr-n">06</i></div><b>落地计划</b><small>6 周 · 双 PoC</small><span class="chip a">试点与决策</span></a>
+    </div>
+    <div class="fm anim" style="--d:6">
+      <div class="fm-i c-blue"><i>1</i><b>个原生模型</b><span>可选 Skills · 按任务选档</span></div>
+      <div class="fm-op">+</div>
+      <div class="fm-i c-teal"><i>1</i><b>套核心文档</b><span>少而稳 · 细节看代码</span></div>
+      <div class="fm-op">+</div>
+      <div class="fm-i c-purple"><i>5</i><b>个解耦环节</b><span>只约定输入 / 输出</span></div>
+      <div class="fm-op">+</div>
+      <div class="fm-i c-amber"><i>4</i><b>道人工门禁</b><span>质量前置 · 人做决策</span></div>
+      <div class="fm-op">=</div>
+      <div class="fm-r"><svg class="ic"><use href="#i-check"/></svg><b>经过验证的交付</b><span>VERIFIED DELIVERY</span></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

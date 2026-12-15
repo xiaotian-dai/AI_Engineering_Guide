@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 工程治理 · Agentic AI Engineering Framework</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 文档：少而稳 ============ -->
+<section class="slide" data-title="文档：只提交少而稳的核心文档">
+  <header class="hd"><div class="kicker c"><b>03</b>工程治理 · 文档</div><h2>文档：仓库只放<em>少而稳</em>的核心文档，细节交给代码</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f1 c-teal anim" style="--d:0">
+        <div class="pn-h"><svg class="ic"><use href="#i-git"/></svg>提交 · 公共核心文档<small>稳定 · 评审后才变更</small></div>
+        <svg class="dg" viewBox="0 0 500 100">
+          <g class="fade" style="--d:1">
+            <g fill="#1c1517" stroke="#7f3b3b" stroke-width="1.6"><path d="M14 26h30l12 12v52H14z"/><path d="M28 18h30l12 12v52H28z"/><path d="M42 10h30l12 12v52H42z"/></g>
+            <text x="100" y="56" class="num" font-size="44" fill="#f87171">~100</text>
+            <text x="100" y="84" font-size="15" class="s">份 · 过时冲突</text>
+            <path d="M226 48h64" class="lt" marker-end="url(#aht)"/>
+            <text x="258" y="36" text-anchor="middle" font-size="14" class="tt">精简</text>
+            <path d="M314 12h32l14 14v58h-46z" fill="#0c2a2e" stroke="#34d3bd" stroke-width="2"/><path d="M346 12v14h14" fill="none" stroke="#34d3bd" stroke-width="2"/>
+            <text x="337" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#8eeadc">MD</text>
+            <text x="380" y="56" class="num" font-size="44" fill="#34d3bd">~7</text>
+            <text x="380" y="84" font-size="15" class="s">份 · 权威稳定</text>
+          </g>
+        </svg>
+        <div class="ok-l">
+          <div class="c-amber"><svg class="ic"><use href="#i-md"/></svg><b>AGENTS.md</b><small class="lk">入口 · 一页索引</small></div>
+          <div class="c-teal"><svg class="ic"><use href="#i-lock"/></svg>PRODUCT_REQUIREMENTS.md<small class="lk">冻结基线</small></div>
+          <div class="c-teal"><svg class="ic"><use href="#i-lock"/></svg>ARCHITECTURE.md<small class="lk">冻结基线</small></div>
+          <div class="c-teal"><svg class="ic"><use href="#i-md"/></svg>CODING_STANDARDS.md<small>编码规范</small></div>
+          <div class="c-teal"><svg class="ic"><use href="#i-md"/></svg>TESTING.md · SECURITY.md<small>测试与安全</small></div>
+          <div class="c-teal"><svg class="ic"><use href="#i-folder"/></svg>adr/<small>关键设计决策</small></div>
+        </div>
+        <div class="note mta" style="display:flex;align-items:center;gap:8px"><svg class="ic amber" style="font-size:20px"><use href="#i-lock"/></svg>冻结基线：AI 只读；冲突只报告，变更走 Change Request</div>
+      </div>
+      <div class="pn f1 c-red anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-ban"/></svg>不提交 · 以代码为准<small>变化太快，写了就过时</small></div>
+        <div class="xl">
+          <div><svg class="ic"><use href="#i-x"/></svg>详细设计 · 实现说明</div>
+          <div><svg class="ic"><use href="#i-x"/></svg>逐个函数 · 类的说明</div>
+          <div><svg class="ic"><use href="#i-x"/></svg>FIX_SUMMARY.md 修复总结</div>
+          <div><svg class="ic"><use href="#i-x"/></svg>AI 生成的实施计划 · 过程记录</div>
+          <div><svg class="ic"><use href="#i-x"/></svg>重复描述目录结构</div>
+        </div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 500 200">
+            <defs><radialGradient id="g03m" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#312e81"/></radialGradient></defs>
+            <g class="fade" style="--d:2">
+              <rect x="0" y="16" width="230" height="70" rx="14" class="nr" opacity=".7"/>
+              <use href="#i-doc" x="16" y="33" width="36" height="36" class="u" color="#fdb4b4"/>
+              <text x="64" y="46" font-size="19" class="s">详细设计.md</text><text x="64" y="72" font-size="15" class="tr">3 周前 · 已过时</text>
+              <rect x="0" y="112" width="230" height="70" rx="14" class="ng"/>
+              <use href="#i-code" x="16" y="129" width="36" height="36" class="u" color="#a7f3c4"/>
+              <text x="64" y="142" font-size="19" class="t">代码</text><text x="64" y="168" font-size="15" class="tg">最新提交 · 永远准确</text>
+              <path d="M230 51C290 51 320 80 352 92" class="lr"/>
+              <circle cx="300" cy="68" r="13" fill="#b91c1c"/><use href="#i-x" x="291" y="59" width="18" height="18" class="u" color="#fff"/>
+              <path d="M230 147C290 147 320 120 350 110" class="lg" marker-end="url(#ahg)"/>
+              <circle cx="420" cy="100" r="62" fill="url(#g03m)" stroke="#93c5fd" stroke-width="2"/>
+              <use href="#i-spark" x="404" y="62" width="32" height="32" class="u" color="#e0ecff"/>
+              <text x="420" y="114" text-anchor="middle" class="w" font-size="18">模型</text>
+              <text x="420" y="138" text-anchor="middle" font-size="14" fill="#c7d6f8">直接读代码</text>
+            </g>
+          </svg>
+        </div>
+        <div class="note" style="display:flex;align-items:center;gap:8px"><svg class="ic teal" style="font-size:20px"><use href="#i-spark"/></svg>需要说明时，让 AI 现场读代码生成，用完即弃</div>
+      </div>
+      <div class="pn f1 c-purple anim" style="--d:2">
+        <div class="pn-h"><svg class="ic"><use href="#i-user"/></svg>个人本地 · 不入库<small>按个人习惯，不污染公共</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 500 250">
+            <g class="fade" style="--d:3">
+              <rect x="0" y="6" width="250" height="176" rx="14" fill="#0b1220" stroke="#a78bfa" stroke-width="2"/>
+              <rect x="10" y="16" width="230" height="156" rx="8" fill="rgba(167,139,250,.08)"/>
+              <path d="M92 182h66l10 30H82z" fill="#1a2335" stroke="#a78bfa" stroke-width="1.6"/><path d="M60 214h130" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"/>
+              <use href="#i-folder" x="22" y="26" width="24" height="24" class="u" color="#d3c6fd"/><text x="54" y="45" font-size="17" class="tp mono">.local/</text>
+              <use href="#i-md" x="40" y="64" width="22" height="22" class="u" color="#d3c6fd"/><text x="70" y="81" font-size="16" class="mono">my-notes.md</text>
+              <use href="#i-md" x="40" y="98" width="22" height="22" class="u" color="#d3c6fd"/><text x="70" y="115" font-size="16" class="mono">my-prompts.md</text>
+              <use href="#i-md" x="40" y="132" width="22" height="22" class="u" color="#d3c6fd"/><text x="70" y="149" font-size="16" class="mono">debug-log.md</text>
+              <path d="M262 94H384" class="lr"/>
+              <circle cx="322" cy="94" r="20" fill="#05070b" stroke="#f87171" stroke-width="2.4"/><path d="M308 80l28 28" stroke="#f87171" stroke-width="2.4"/>
+              <text x="322" y="140" text-anchor="middle" font-size="16" class="tr" font-weight="700">不提交</text>
+              <circle cx="440" cy="94" r="44" class="nt"/><use href="#i-git" x="420" y="74" width="40" height="40" class="u" color="#8eeadc"/>
+              <text x="440" y="162" text-anchor="middle" font-size="16" class="s">公共仓库</text>
+            </g>
+          </svg>
+        </div>
+        <div class="code" style="flex:none">
+          <div class="code-h"><i></i><i></i><i></i><b>.gitignore</b></div>
+          <pre style="font-size:19px"><span class="c"># 个人文档不入库</span>
+<span class="v">.local/</span>
+<span class="v">*.local.md</span></pre>
+        </div>
+        <div class="note" style="display:flex;align-items:center;gap:8px"><svg class="ic purple" style="font-size:20px"><use href="#i-up"/></svg>好用的个人 Skill → 评审 → 升级为团队公共 Skill</div>
+      </div>
+    </div>
+    <div class="take ok anim" style="--d:3"><svg class="ic"><use href="#i-md"/></svg><span>公共上下文越干净，模型越准 —— <em>过时的文档比没有文档更糟</em></span></div>
+  </div>
+</section>
+
+<!-- ============ 质量前置：量化 · 评审 · 冻结 ============ -->
+<section class="slide" data-title="质量前置：量化 · 评审 · 冻结">
+  <header class="hd"><div class="kicker c"><b>03</b>工程治理 · 质量前置</div><h2>开发被 AI 压缩，把省下的时间<em>投到质量上</em></h2></header>
+  <div class="bd">
+    <div class="anim" style="--d:0">
+      <svg class="dg" viewBox="0 0 1740 170">
+        <text x="1740" y="14" text-anchor="end" font-size="14" class="f">时间分配 · 示意比例</text>
+        <text x="0" y="66" font-size="24" class="t">过去</text><text x="0" y="90" font-size="15" class="s">人写代码</text>
+        <g class="fade" style="--d:1">
+          <rect x="150" y="34" width="234" height="62" rx="10" fill="#2563eb"/><text x="267" y="72" text-anchor="middle" font-size="18" class="w">需求与架构 15%</text>
+          <rect x="388" y="34" width="860" height="62" rx="10" fill="#334155"/><text x="818" y="72" text-anchor="middle" font-size="20" class="w">编码开发 55%</text>
+          <rect x="1252" y="34" width="488" height="62" rx="10" fill="#6d28d9"/><text x="1496" y="72" text-anchor="middle" font-size="18" class="w">测试验证 30%</text>
+        </g>
+        <text x="0" y="146" font-size="24" class="t">AI 时代</text><text x="0" y="168" font-size="15" class="s">AI 写代码</text>
+        <g class="fade" style="--d:2">
+          <rect x="150" y="108" width="547" height="62" rx="10" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/><text x="423" y="146" text-anchor="middle" font-size="20" class="w">需求与架构 35%　↑ 量化 · 评审 · 冻结</text>
+          <rect x="701" y="108" width="310" height="62" rx="10" fill="#334155"/><text x="856" y="146" text-anchor="middle" font-size="18" class="w">AI 开发 20%　↓</text>
+          <rect x="1015" y="108" width="725" height="62" rx="10" fill="#6d28d9" stroke="#c4b5fd" stroke-width="2"/><text x="1377" y="146" text-anchor="middle" font-size="20" class="w">测试验证 45%　↑ 证据驱动</text>
+        </g>
+      </svg>
+    </div>
+    <div class="row grow">
+      <div class="pn f15 c-blue anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-lock"/></svg>需求与架构：量化 → 多人评审 → 冻结<small>AI 照固定标准执行</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 1000 440">
+            <g class="fade" style="--d:2">
+              <line x1="80" y1="60" x2="920" y2="60" class="track"/>
+              <circle cx="80" cy="60" r="42" class="nb"/><use href="#i-doc" x="60" y="40" width="40" height="40" class="u" color="#a9c8ff"/>
+              <circle cx="290" cy="60" r="42" class="nb"/><use href="#i-ruler" x="270" y="40" width="40" height="40" class="u" color="#a9c8ff"/>
+              <circle cx="500" cy="60" r="42" class="nb"/><use href="#i-users" x="480" y="40" width="40" height="40" class="u" color="#a9c8ff"/>
+              <rect x="-36" y="-36" width="72" height="72" rx="8" class="gate" transform="translate(710 60) rotate(45)"/><use href="#i-lock" x="692" y="42" width="36" height="36" class="u" color="#1f1300"/>
+              <circle cx="920" cy="60" r="42" class="nt"/><use href="#i-spark" x="900" y="40" width="40" height="40" class="u" color="#8eeadc"/>
+              <g text-anchor="middle">
+                <g font-size="22" class="t"><text x="80" y="136">起草</text><text x="290" y="136">量化</text><text x="500" y="136">多人评审</text><text x="710" y="136" class="ta">冻结 v1.0</text><text x="920" y="136">AI 执行</text></g>
+                <g font-size="15" class="s"><text x="80" y="162">AI 辅助</text><text x="290" y="162">每条可测量</text><text x="500" y="162">PO · 架构 · QA · 临床</text><text x="710" y="162">AI 只读</text><text x="920" y="162">按标准开发与测试</text></g>
+              </g>
+              <path d="M920 174C920 222 500 222 500 180" class="lp dash" marker-end="url(#ahp)"/>
+              <rect x="590" y="196" width="240" height="30" rx="15" fill="#0d121b"/><text x="710" y="217" text-anchor="middle" font-size="15" class="tp" font-weight="700">需求变化 → 只走 Change Request</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <text x="0" y="246" font-size="15" class="f">模糊 → 可量化（示例）</text>
+              <g font-size="19">
+                <rect x="0" y="262" width="250" height="50" rx="25" class="n"/><text x="125" y="294" text-anchor="middle" class="s">“加载要快”</text>
+                <path d="M262 287h60" class="lb" marker-end="url(#ahb)"/>
+                <rect x="334" y="262" width="666" height="50" rx="14" class="nb"/><use href="#i-ruler" x="352" y="275" width="24" height="24" class="u" color="#a9c8ff"/><text x="390" y="294" class="t">P95 加载 ≤ 2 s（指定硬件与测试数据集）</text>
+                <rect x="0" y="322" width="250" height="50" rx="25" class="n"/><text x="125" y="354" text-anchor="middle" class="s">“界面好用”</text>
+                <path d="M262 347h60" class="lb" marker-end="url(#ahb)"/>
+                <rect x="334" y="322" width="666" height="50" rx="14" class="nb"/><use href="#i-ruler" x="352" y="335" width="24" height="24" class="u" color="#a9c8ff"/><text x="390" y="354" class="t">常用功能 ≤ 2 步可达，指定分辨率下组件不重叠</text>
+                <rect x="0" y="382" width="250" height="50" rx="25" class="n"/><text x="125" y="414" text-anchor="middle" class="s">“系统稳定”</text>
+                <path d="M262 407h60" class="lb" marker-end="url(#ahb)"/>
+                <rect x="334" y="382" width="666" height="50" rx="14" class="nb"/><use href="#i-ruler" x="352" y="395" width="24" height="24" class="u" color="#a9c8ff"/><text x="390" y="414" class="t">连续运行 72 h 无崩溃，内存增长 ≤ 5%</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="pn f1 c-green anim" style="--d:2">
+        <div class="pn-h"><svg class="ic"><use href="#i-target"/></svg>固定靶 vs 移动靶</div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 640 440">
+            <g class="fade" style="--d:3">
+              <circle cx="160" cy="180" r="120" fill="rgba(74,222,128,.06)" stroke="#4ade80" stroke-width="2"/>
+              <circle cx="160" cy="180" r="82" fill="none" stroke="#4ade80" stroke-opacity=".7" stroke-width="2"/>
+              <circle cx="160" cy="180" r="44" fill="none" stroke="#4ade80" stroke-opacity=".7" stroke-width="2"/>
+              <circle cx="160" cy="180" r="12" fill="#4ade80"/>
+              <g fill="#f6f8fc"><circle cx="148" cy="170" r="6"/><circle cx="172" cy="186" r="6"/><circle cx="160" cy="198" r="6"/><circle cx="176" cy="166" r="6"/><circle cx="142" cy="192" r="6"/><circle cx="166" cy="174" r="6"/></g>
+              <text x="160" y="346" text-anchor="middle" font-size="25" class="tg" font-weight="700">标准冻结</text>
+              <text x="160" y="376" text-anchor="middle" font-size="17" class="s">AI 越做越准</text>
+            </g>
+            <g class="fade" style="--d:4">
+              <circle cx="455" cy="150" r="120" fill="none" stroke="#f87171" stroke-opacity=".2" stroke-width="2" stroke-dasharray="6 6"/>
+              <circle cx="505" cy="205" r="120" fill="none" stroke="#f87171" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"/>
+              <circle cx="480" cy="180" r="120" fill="rgba(248,113,113,.05)" stroke="#f87171" stroke-width="2"/>
+              <circle cx="480" cy="180" r="82" fill="none" stroke="#f87171" stroke-opacity=".6" stroke-width="2"/>
+              <circle cx="480" cy="180" r="44" fill="none" stroke="#f87171" stroke-opacity=".6" stroke-width="2"/>
+              <circle cx="480" cy="180" r="12" fill="#f87171"/>
+              <g fill="#f6f8fc"><circle cx="410" cy="120" r="6"/><circle cx="540" cy="230" r="6"/><circle cx="452" cy="250" r="6"/><circle cx="530" cy="120" r="6"/><circle cx="420" cy="210" r="6"/><circle cx="505" cy="160" r="6"/></g>
+              <text x="480" y="346" text-anchor="middle" font-size="25" class="tr" font-weight="700">标准常变</text>
+              <text x="480" y="376" text-anchor="middle" font-size="17" class="s">AI 一直在追</text>
+            </g>
+            <text x="320" y="428" text-anchor="middle" font-size="16" class="f">让 AI follow 固定标准，而不是一直换标准</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="take hero anim" style="--d:3"><svg class="ic"><use href="#i-lock"/></svg><span>前期多花时间把需求与架构做扎实：<em>量化、多人评审、冻结</em>，后期尽量不改</span></div>
+  </div>
+</section>
+
+<!-- ============ 模型与思考等级规范 ============ -->
+<section class="slide" data-title="模型与思考等级规范">
+  <header class="hd"><div class="kicker c"><b>03</b>工程治理 · 模型</div><h2>模型与思考等级规范：选对模型，<em>质量与成本同时最优</em></h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f1 c-amber anim" style="--d:0">
+        <div class="pn-h"><svg class="ic"><use href="#i-alert"/></svg>用错模型的代价</div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 560 520">
+            <g class="fade" style="--d:1">
+              <rect x="80" y="10" width="225" height="215" rx="16" class="nr"/>
+              <rect x="315" y="10" width="225" height="215" rx="16" class="ng"/>
+              <rect x="80" y="235" width="225" height="215" rx="16" class="ng"/>
+              <rect x="315" y="235" width="225" height="215" rx="16" class="na"/>
+              <g text-anchor="middle">
+                <use href="#i-bug" x="170" y="50" width="46" height="46" class="u" color="#f87171"/><text x="192" y="140" font-size="28" class="tr" font-weight="700">质量差</text><text x="192" y="172" font-size="17" class="s">返工 · 风险</text>
+                <use href="#i-check" x="405" y="50" width="46" height="46" class="u" color="#4ade80"/><text x="427" y="140" font-size="28" class="tg" font-weight="700">匹配</text><text x="427" y="172" font-size="17" class="s">质量达标</text>
+                <use href="#i-check" x="170" y="275" width="46" height="46" class="u" color="#4ade80"/><text x="192" y="365" font-size="28" class="tg" font-weight="700">匹配</text><text x="192" y="397" font-size="17" class="s">成本最低</text>
+                <use href="#i-coin" x="405" y="275" width="46" height="46" class="u" color="#fbbf24"/><text x="427" y="365" font-size="28" class="ta" font-weight="700">浪费</text><text x="427" y="397" font-size="17" class="s">贵 · 慢</text>
+              </g>
+              <path d="M96 434 524 26" stroke="#4ade80" stroke-width="2" stroke-dasharray="7 7" opacity=".6"/>
+            </g>
+            <line x1="70" y1="462" x2="548" y2="462" class="l" marker-end="url(#ah)"/>
+            <line x1="70" y1="462" x2="70" y2="6" class="l" marker-end="url(#ah)"/>
+            <text x="310" y="494" text-anchor="middle" font-size="17" class="s">模型能力 · 思考等级 →</text>
+            <text x="38" y="236" text-anchor="middle" font-size="17" class="s" transform="rotate(-90 38 236)">任务复杂度 · 风险 →</text>
+          </svg>
+        </div>
+        <div class="fact c-amber"><b>80×</b><span>同样 100 万输出 token：<br>Claude Haiku 5.5 $0.5 vs GPT‑6.3 Astra $40<small>来源：GitHub Copilot 官方定价（2026-12）</small></span></div>
+      </div>
+      <div class="pn f17 c-purple anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-sliders"/></svg>按任务选档位：模型 + 思考等级<small>示例 · 以 Model Registry 为准</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 1080 540">
+            <g font-size="15" class="f"><text x="200" y="18">典型任务</text><text x="510" y="18">推荐模型（示例）</text><text x="786" y="18">思考等级</text><text x="930" y="18">输出价 / 1M token</text></g>
+            <g class="fade" style="--d:2">
+              <rect x="0" y="32" width="1080" height="116" rx="16" class="n"/>
+              <rect x="0" y="32" width="180" height="116" rx="16" fill="#6d28d9"/>
+              <text x="22" y="90" class="w num" font-size="44">L4</text><text x="22" y="124" font-size="17" fill="#ede9fe">旗舰推理</text>
+              <text x="200" y="82" font-size="19" class="t">初版架构 · 安全设计</text><text x="200" y="110" font-size="19" class="t">临床关键逻辑</text>
+              <rect x="510" y="46" width="250" height="40" rx="12" class="np"/><text x="526" y="73" font-size="18" class="t">Claude Opus 5.5</text>
+              <rect x="510" y="94" width="250" height="40" rx="12" class="np"/><text x="526" y="121" font-size="18" class="t">GPT‑6.3 Astra</text>
+              <g fill="#a78bfa"><rect x="786" y="72" width="26" height="16" rx="3"/><rect x="818" y="72" width="26" height="16" rx="3"/><rect x="850" y="72" width="26" height="16" rx="3"/><rect x="882" y="72" width="26" height="16" rx="3"/></g>
+              <text x="786" y="114" font-size="16" class="tp">Extra High / Max</text>
+              <text x="930" y="78" font-size="22" class="t num">$20–40</text>
+              <rect x="930" y="94" width="140" height="12" rx="6" fill="rgba(255,255,255,.08)"/><rect x="930" y="94" width="140" height="12" rx="6" fill="#f87171"/>
+            </g>
+            <g class="fade" style="--d:3">
+              <rect x="0" y="160" width="1080" height="116" rx="16" class="n"/>
+              <rect x="0" y="160" width="180" height="116" rx="16" fill="#6d28d9" fill-opacity=".75"/>
+              <text x="22" y="218" class="w num" font-size="44">L3</text><text x="22" y="252" font-size="17" fill="#ede9fe">高能力推理</text>
+              <text x="200" y="210" font-size="19" class="t">复杂 Bug · 跨模块重构</text><text x="200" y="238" font-size="19" class="t">复杂测试设计</text>
+              <rect x="510" y="174" width="250" height="40" rx="12" class="np"/><text x="526" y="201" font-size="18" class="t">GPT‑6.2 Sol</text>
+              <rect x="510" y="222" width="250" height="40" rx="12" class="np"/><text x="526" y="249" font-size="18" class="t">Claude Opus 4.8</text>
+              <g fill="#a78bfa"><rect x="786" y="200" width="26" height="16" rx="3"/><rect x="818" y="200" width="26" height="16" rx="3"/><rect x="850" y="200" width="26" height="16" rx="3"/></g><rect x="882" y="200" width="26" height="16" rx="3" fill="rgba(255,255,255,.1)"/>
+              <text x="786" y="242" font-size="16" class="tp">High</text>
+              <text x="930" y="206" font-size="22" class="t num">$10–25</text>
+              <rect x="930" y="222" width="140" height="12" rx="6" fill="rgba(255,255,255,.08)"/><rect x="930" y="222" width="88" height="12" rx="6" fill="#fbbf24"/>
+            </g>
+            <g class="fade" style="--d:4">
+              <rect x="0" y="288" width="1080" height="116" rx="16" class="n"/>
+              <rect x="0" y="288" width="180" height="116" rx="16" fill="#6d28d9" fill-opacity=".5"/>
+              <text x="22" y="346" class="w num" font-size="44">L2</text><text x="22" y="380" font-size="17" fill="#ede9fe">主流 Coding</text>
+              <text x="200" y="338" font-size="19" class="t">常规功能 · 单元测试</text><text x="200" y="366" font-size="19" class="t">常规 Bug 修复</text>
+              <rect x="510" y="302" width="250" height="40" rx="12" class="nb"/><text x="526" y="329" font-size="18" class="t">GPT‑6.1 Terra</text>
+              <rect x="510" y="350" width="250" height="40" rx="12" class="nb"/><text x="526" y="377" font-size="18" class="t">Claude Sonnet 5.5</text>
+              <g fill="#a78bfa"><rect x="786" y="328" width="26" height="16" rx="3"/><rect x="818" y="328" width="26" height="16" rx="3"/></g><g fill="rgba(255,255,255,.1)"><rect x="850" y="328" width="26" height="16" rx="3"/><rect x="882" y="328" width="26" height="16" rx="3"/></g>
+              <text x="786" y="370" font-size="16" class="tp">Medium</text>
+              <text x="930" y="334" font-size="22" class="t num">$5–10</text>
+              <rect x="930" y="350" width="140" height="12" rx="6" fill="rgba(255,255,255,.08)"/><rect x="930" y="350" width="35" height="12" rx="6" fill="#34d3bd"/>
+            </g>
+            <g class="fade" style="--d:5">
+              <rect x="0" y="416" width="1080" height="116" rx="16" class="n"/>
+              <rect x="0" y="416" width="180" height="116" rx="16" fill="#6d28d9" fill-opacity=".28"/>
+              <text x="22" y="474" class="w num" font-size="44">L1</text><text x="22" y="508" font-size="17" fill="#ede9fe">快速轻量</text>
+              <text x="200" y="466" font-size="19" class="t">格式化 · 简单文档</text><text x="200" y="494" font-size="19" class="t">机械性修改</text>
+              <rect x="510" y="430" width="250" height="40" rx="12" class="nt"/><text x="526" y="457" font-size="18" class="t">Claude Haiku 5.5</text>
+              <rect x="510" y="478" width="250" height="40" rx="12" class="nt"/><text x="526" y="505" font-size="18" class="t">GPT‑6 Luna</text>
+              <rect x="786" y="456" width="26" height="16" rx="3" fill="#a78bfa"/><g fill="rgba(255,255,255,.1)"><rect x="818" y="456" width="26" height="16" rx="3"/><rect x="850" y="456" width="26" height="16" rx="3"/><rect x="882" y="456" width="26" height="16" rx="3"/></g>
+              <text x="786" y="498" font-size="16" class="tp">Low</text>
+              <text x="930" y="462" font-size="22" class="t num">$0.5</text>
+              <rect x="930" y="478" width="140" height="12" rx="6" fill="rgba(255,255,255,.08)"/><rect x="930" y="478" width="5" height="12" rx="2.5" fill="#4ade80"/>
+            </g>
+          </svg>
+        </div>
+        <div class="grid g3">
+          <div class="tile sm c-teal"><div class="ico"><svg class="ic"><use href="#i-zap"/></svg></div><div><b>L1–L2 可选 Auto</b><span>由 Copilot 按任务自动选模</span></div></div>
+          <div class="tile sm c-purple"><div class="ico"><svg class="ic"><use href="#i-lock"/></svg></div><div><b>L3–L4 必须指定</b><span>Registry 模型 + 思考等级</span></div></div>
+          <div class="tile sm c-amber"><div class="ico"><svg class="ic"><use href="#i-up"/></svg></div><div><b>失败两次升一档</b><span>或转人工，不盲目重试</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="take anim" style="--d:3"><svg class="ic"><use href="#i-sliders"/></svg><span>流程设计再好，用错模型也白费 —— <em>WoW 写等级原则，Registry 写具体型号</em>，每季度评测更新</span></div>
+  </div>
+</section>
+
+</div></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

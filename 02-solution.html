@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 核心方案 · Agentic AI Engineering Framework</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 核心立场：原生通用模型 + 可选 Skills ============ -->
+<section class="slide" data-title="原生通用模型 + 可选 Skills">
+  <header class="hd"><div class="kicker"><b>02</b>核心方案</div><h2>不设角色 Agent：<em>原生通用模型</em> + 按需组合 Skills</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f1 c-red anim" style="--d:0">
+        <div class="pn-h"><svg class="ic"><use href="#i-x"/></svg>多 Agent 角色分工<small>人才需要分工，模型不需要</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 660 530">
+            <defs><linearGradient id="g02f" x1="0" x2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>
+            <text x="330" y="16" font-size="15" class="f">需求信息保真度（示意）</text>
+            <g class="fade" style="--d:1">
+              <circle cx="70" cy="70" r="44" class="nr"/><use href="#i-bot" x="46" y="46" width="48" height="48" class="u" color="#fdb4b4"/>
+              <text x="134" y="64" font-size="23" class="t">PM Agent</text><text x="134" y="92" font-size="16" class="s">整理需求</text>
+              <rect x="330" y="56" width="280" height="28" rx="8" fill="#5b9bff"/><text x="622" y="78" font-size="22" class="t num">100%</text>
+            </g>
+            <g class="fade" style="--d:2">
+              <line x1="70" y1="116" x2="70" y2="146" class="lr" style="stroke-dasharray:none" marker-end="url(#ahr)"/>
+              <use href="#i-msg" x="88" y="118" width="22" height="22" class="u" color="#f87171"/><text x="116" y="135" font-size="15" class="tr">传话</text>
+              <circle cx="70" cy="194" r="44" class="nr"/><use href="#i-bot" x="46" y="170" width="48" height="48" class="u" color="#fdb4b4"/>
+              <text x="134" y="188" font-size="23" class="t">设计 Agent</text><text x="134" y="216" font-size="16" class="s">出设计方案</text>
+              <rect x="330" y="180" width="238" height="28" rx="8" fill="#8f97e6"/><text x="580" y="202" font-size="22" class="t num">85%</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <line x1="70" y1="240" x2="70" y2="270" class="lr" style="stroke-dasharray:none" marker-end="url(#ahr)"/>
+              <use href="#i-msg" x="88" y="242" width="22" height="22" class="u" color="#f87171"/><text x="116" y="259" font-size="15" class="tr">传话</text>
+              <circle cx="70" cy="318" r="44" class="nr"/><use href="#i-bot" x="46" y="294" width="48" height="48" class="u" color="#fdb4b4"/>
+              <text x="134" y="312" font-size="23" class="t">开发 Agent</text><text x="134" y="340" font-size="16" class="s">写代码</text>
+              <rect x="330" y="304" width="196" height="28" rx="8" fill="#c98aa8"/><text x="538" y="326" font-size="22" class="t num">70%</text>
+            </g>
+            <g class="fade" style="--d:4">
+              <line x1="70" y1="364" x2="70" y2="394" class="lr" style="stroke-dasharray:none" marker-end="url(#ahr)"/>
+              <use href="#i-msg" x="88" y="366" width="22" height="22" class="u" color="#f87171"/><text x="116" y="383" font-size="15" class="tr">传话</text>
+              <circle cx="70" cy="442" r="44" class="nr"/><use href="#i-bot" x="46" y="418" width="48" height="48" class="u" color="#fdb4b4"/>
+              <text x="134" y="436" font-size="23" class="t">测试 Agent</text><text x="134" y="464" font-size="16" class="s">做测试</text>
+              <rect x="330" y="428" width="154" height="28" rx="8" fill="#f87171"/><text x="496" y="450" font-size="22" class="tr num">55%</text>
+            </g>
+            <line x1="330" y1="36" x2="330" y2="500" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="chips c"><span class="chip r">交接即损耗</span><span class="chip r">每个角色 Prompt 都要维护</span><span class="chip r">上下文割裂</span></div>
+      </div>
+      <div class="pn f14 c-teal anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-check"/></svg>原生通用模型 + 核心文档 + 可选 Skills<small>通用能力强，不必再分角色</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 950 520">
+            <defs>
+              <radialGradient id="g02m" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#312e81"/></radialGradient>
+              <g id="g02doc"><path d="M-32 0h44l20 20v66h-64z" fill="#0c2a2e" stroke="#34d3bd" stroke-width="2"/><path d="M12 0v20h20" fill="none" stroke="#34d3bd" stroke-width="2"/><text y="60" text-anchor="middle" font-size="15" font-weight="800" fill="#8eeadc">MD</text></g>
+            </defs>
+            <g class="fade" style="--d:2">
+              <use href="#g02doc" x="160" y="10"/><use href="#g02doc" x="320" y="10"/><use href="#g02doc" x="480" y="10"/><use href="#g02doc" x="640" y="10"/>
+              <rect x="174" y="0" width="46" height="24" rx="12" fill="#b45309"/><text x="197" y="17" text-anchor="middle" font-size="14" class="w">入口</text>
+              <g text-anchor="middle" font-size="18"><text x="160" y="124" class="tt" font-weight="700">AGENTS.md</text><text x="320" y="124">需求</text><text x="480" y="124">架构</text><text x="640" y="124">规范</text></g>
+              <g stroke="#34d3bd" stroke-opacity=".55" stroke-width="2" fill="none">
+                <path d="M160 138C160 180 400 172 400 210"/><path d="M320 138C320 176 400 178 400 210"/><path d="M480 138C480 176 400 178 400 210"/><path d="M640 138C640 180 400 172 400 210"/>
+              </g>
+              <use href="#i-code" x="736" y="38" width="30" height="30" class="u" color="#97a3b6"/>
+              <text x="776" y="52" font-size="17" class="s">细节以代码为准</text><text x="776" y="76" font-size="15" class="f">不另写详细设计</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <circle cx="400" cy="300" r="104" fill="none" stroke="#5b9bff" stroke-opacity=".28" stroke-width="10"/>
+              <circle cx="400" cy="300" r="88" fill="url(#g02m)" stroke="#93c5fd" stroke-width="2"/>
+              <use href="#i-spark" x="378" y="230" width="44" height="44" class="u" color="#e0ecff"/>
+              <text x="400" y="312" text-anchor="middle" class="w" font-size="26">原生通用模型</text>
+              <text x="400" y="340" text-anchor="middle" font-size="14" fill="#c7d6f8">Copilot · Claude · Codex</text>
+              <line x1="246" y1="300" x2="310" y2="300" class="la dash"/>
+              <rect x="-15" y="-15" width="30" height="30" class="gate" transform="translate(228 300) rotate(45)"/>
+              <text x="200" y="294" text-anchor="end" font-size="21" class="ta" font-weight="700">人工门禁</text><text x="200" y="320" text-anchor="end" font-size="16" class="s">方向与验收由人决定</text>
+            </g>
+            <g class="fade" style="--d:4">
+              <text x="640" y="186" font-size="21" class="tp" font-weight="700">可选 Skills</text><text x="760" y="186" font-size="15" class="s">按需加载 · 可组合</text>
+              <g stroke="#a78bfa" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 5" fill="none">
+                <path d="M490 300C560 300 580 240 636 240"/><path d="M490 300C560 300 580 288 636 288"/><path d="M490 300C560 300 580 336 636 336"/><path d="M490 300C560 300 580 384 636 384"/>
+              </g>
+              <g font-size="18">
+                <rect x="640" y="220" width="250" height="40" rx="12" class="np"/><use href="#i-puzzle" x="652" y="228" width="24" height="24" class="u" color="#d3c6fd"/><text x="688" y="246" class="t">编码规范</text>
+                <rect x="640" y="268" width="250" height="40" rx="12" class="np"/><use href="#i-puzzle" x="652" y="276" width="24" height="24" class="u" color="#d3c6fd"/><text x="688" y="294" class="t">安全检查</text>
+                <rect x="640" y="316" width="250" height="40" rx="12" class="np"/><use href="#i-puzzle" x="652" y="324" width="24" height="24" class="u" color="#d3c6fd"/><text x="688" y="342" class="t">测试设计</text>
+                <rect x="640" y="364" width="250" height="40" rx="12" class="np"/><use href="#i-puzzle" x="652" y="372" width="24" height="24" class="u" color="#d3c6fd"/><text x="688" y="390" class="t">文档模板</text>
+              </g>
+            </g>
+            <g class="fade" style="--d:5">
+              <g stroke="#5b9bff" stroke-opacity=".6" stroke-width="2" fill="none">
+                <path d="M400 390C400 425 70 422 70 460"/><path d="M400 390C400 425 202 426 202 460"/><path d="M400 390C400 425 334 430 334 460"/>
+                <path d="M400 390C400 425 466 430 466 460"/><path d="M400 390C400 425 598 426 598 460"/><path d="M400 390C400 425 730 422 730 460"/>
+              </g>
+              <g font-size="18" text-anchor="middle">
+                <rect x="10" y="460" width="120" height="46" rx="12" class="nb"/><text x="70" y="490" class="t">需求分析</text>
+                <rect x="142" y="460" width="120" height="46" rx="12" class="nb"/><text x="202" y="490" class="t">方案设计</text>
+                <rect x="274" y="460" width="120" height="46" rx="12" class="nb"/><text x="334" y="490" class="t">编码实现</text>
+                <rect x="406" y="460" width="120" height="46" rx="12" class="nb"/><text x="466" y="490" class="t">测试验证</text>
+                <rect x="538" y="460" width="120" height="46" rx="12" class="nb"/><text x="598" y="490" class="t">缺陷修复</text>
+                <rect x="670" y="460" width="120" height="46" rx="12" class="nb"/><text x="730" y="490" class="t">文档更新</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="chips c"><span class="chip t">同一份事实源</span><span class="chip t">无角色交接</span><span class="chip p">规范写进 Skills 与文档，而不是角色 Prompt</span></div>
+      </div>
+    </div>
+    <div class="take hero anim" style="--d:5"><svg class="ic"><use href="#i-spark"/></svg><span>模型不需要“扮演”谁 —— 读懂核心文档，<em>按需组合 Skills</em>，人在门禁处做决定</span></div>
+  </div>
+</section>
+
+<!-- ============ 行业依据：厂商怎么说 ============ -->
+<section class="slide" data-title="厂商怎么说">
+  <header class="hd"><div class="kicker"><b>02</b>核心方案 · 行业依据</div><h2>厂商怎么说：先用好单个 Agent，用 Skills 扩展，<em>不按角色拆分</em></h2></header>
+  <div class="bd">
+    <div class="qg">
+      <div class="qc c-red anim" style="--d:0;--v:#4ade80">
+        <div class="qc-h"><i>OpenAI</i><span>A practical guide to building agents · 2025</span></div>
+        <b>先把单个 Agent 的能力用足 —— 单 Agent + 工具通常就够</b>
+        <q>“Our general recommendation is to maximize a single agent’s capabilities first. More agents can provide intuitive separation of concepts, but can introduce additional complexity and overhead, so often a single agent with tools is sufficient.”</q>
+        <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>cdn.openai.com/…/a-practical-guide-to-building-agents.pdf</a>
+      </div>
+      <div class="qc c-red anim" style="--d:1;--v:#e8875f">
+        <div class="qc-h"><i>Anthropic</i><span>Building multi-agent systems · 2026</span></div>
+        <b>按开发角色拆 Agent（规划 / 实现 / 测试 / 评审）：协调花的 token 比干活还多</b>
+        <q>“In one experiment with agents specialized by software development role (planner, implementer, tester, reviewer), the subagents spent more tokens on coordination than on actual work.”</q>
+        <a href="https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>claude.com/resources/articles/building-multi-agent-systems-…</a>
+      </div>
+      <div class="qc c-red anim" style="--d:2;--v:#e8875f">
+        <div class="qc-h"><i>Anthropic</i><span>Building multi-agent systems · 2026</span></div>
+        <b>花数月搭建复杂的多 Agent 架构，结果优化单个 Agent 的提示就达到同等效果</b>
+        <q>“At Anthropic, we’ve seen teams invest months building elaborate multi-agent architectures only to discover that improved prompting on a single agent achieved equivalent results.”</q>
+        <a href="https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>claude.com/resources/articles/building-multi-agent-systems-…</a>
+      </div>
+      <div class="qc c-teal anim" style="--d:3;--v:#e8875f">
+        <div class="qc-h"><i>Anthropic</i><span>Equipping agents with Agent Skills · 2025</span></div>
+        <b>不为每个场景定制碎片化的 Agent，用可组合的 Skills 扩展通用 Agent</b>
+        <q>“Instead of building fragmented, custom-designed agents for each use case, anyone can now specialize their agents with composable capabilities by capturing and sharing their procedural knowledge.”</q>
+        <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>anthropic.com/research/equipping-agents-…-agent-skills</a>
+      </div>
+      <div class="qc c-teal anim" style="--d:4;--v:#e8875f">
+        <div class="qc-h"><i>Anthropic</i><span>Best practices for Claude Code</span></div>
+        <b>新模型照平实的一句话就能遵循；堆砌强调反而让它过度套用规则</b>
+        <q>“Older models sometimes needed the emphasis. Current ones follow a plainly worded line, and piling on emphasis mostly makes Claude over-apply the rule.”</q>
+        <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>code.claude.com/docs/en/best-practices</a>
+      </div>
+      <div class="qc c-teal anim" style="--d:5;--v:#4ade80">
+        <div class="qc-h"><i>OpenAI</i><span>Harness engineering · 2026</span></div>
+        <b>上下文是稀缺资源：巨型说明文件会挤占任务、代码和真正相关的文档</b>
+        <q>“Context is a scarce resource. A giant instruction file crowds out the task, the code, and the relevant docs—so the agent either misses key constraints or starts optimizing for the wrong ones.”</q>
+        <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg>openai.com/index/harness-engineering</a>
+      </div>
+    </div>
+    <div class="chips anim" style="--d:6"><span class="lbl" style="color:var(--faint)">同样观点</span>
+      <a class="chip k" href="https://cognition.com/blog/dont-build-multi-agents" target="_blank" rel="noopener">Cognition · Don’t Build Multi-Agents（2025）<svg class="ic"><use href="#i-ext"/></svg></a>
+      <a class="chip k" href="https://github.blog/ai-and-ml/generative-ai/multi-agent-workflows-often-fail-heres-how-to-engineer-ones-that-dont/" target="_blank" rel="noopener">GitHub · Multi-agent workflows often fail（2026）<svg class="ic"><use href="#i-ext"/></svg></a>
+      <a class="chip k" href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" target="_blank" rel="noopener">Google Cloud · 起步先用单个 Agent<svg class="ic"><use href="#i-ext"/></svg></a>
+      <a class="chip k" href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Microsoft · 用满足需求的最低复杂度<svg class="ic"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="take hero anim" style="--d:7"><svg class="ic"><use href="#i-check"/></svg><span>厂商共识：默认 <em>单 Agent + 工具 / Skills</em>；多 Agent 只用于可并行、需隔离上下文的任务</span><small>引文均核验于 2026-12-15</small></div>
+  </div>
+</section>
+
+<!-- ============ 两条路线对比 ============ -->
+<section class="slide" data-title="两条路线对比">
+  <header class="hd"><div class="kicker"><b>02</b>核心方案 · 路线对比</div><h2>两条路线：多 Agent 中心编排 vs 原生模型 + 去中心化</h2></header>
+  <div class="bd">
+    <div class="cmp anim" style="--d:0">
+      <div></div>
+      <div class="cmp-h c-red">
+        <svg viewBox="0 0 190 96" aria-hidden="true">
+          <g stroke="#f87171" stroke-opacity=".55" stroke-width="2"><path d="M95 48 38 20M95 48 38 76M95 48 152 20M95 48 152 76M95 48V14"/></g>
+          <circle cx="95" cy="48" r="20" fill="#b91c1c"/><use href="#i-hub" x="83" y="36" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#1a1416" stroke="#f87171" stroke-width="1.6"><circle cx="38" cy="20" r="13"/><circle cx="38" cy="76" r="13"/><circle cx="152" cy="20" r="13"/><circle cx="152" cy="76" r="13"/><circle cx="95" cy="12" r="11"/></g>
+          <g fill="none" stroke="#fdb4b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bot" x="30" y="12" width="16" height="16"/><use href="#i-bot" x="30" y="68" width="16" height="16"/><use href="#i-bot" x="144" y="12" width="16" height="16"/><use href="#i-bot" x="144" y="68" width="16" height="16"/><use href="#i-bot" x="88" y="5" width="14" height="14"/></g>
+        </svg>
+        <div><b>多 Agent + 中心编排</b><small>兄弟部门实践 · 会议分享</small></div>
+      </div>
+      <div class="cmp-h c-teal">
+        <svg viewBox="0 0 190 96" aria-hidden="true">
+          <defs><radialGradient id="g02cm" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#312e81"/></radialGradient></defs>
+          <g stroke="#a78bfa" stroke-opacity=".7" stroke-width="1.8" stroke-dasharray="4 4" fill="none"><path d="M88 48C112 48 116 20 132 20"/><path d="M88 48H132"/><path d="M88 48C112 48 116 76 132 76"/></g>
+          <circle cx="56" cy="48" r="32" fill="url(#g02cm)" stroke="#93c5fd" stroke-width="1.6"/>
+          <use href="#i-spark" x="42" y="34" width="28" height="28" fill="none" stroke="#e0ecff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="rgba(167,139,250,.16)" stroke="#a78bfa" stroke-width="1.5"><rect x="134" y="8" width="44" height="24" rx="7"/><rect x="134" y="36" width="44" height="24" rx="7"/><rect x="134" y="64" width="44" height="24" rx="7"/></g>
+          <g fill="none" stroke="#d3c6fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-puzzle" x="148" y="12" width="16" height="16"/><use href="#i-puzzle" x="148" y="40" width="16" height="16"/><use href="#i-puzzle" x="148" y="68" width="16" height="16"/></g>
+        </svg>
+        <div><b>原生模型 + 去中心化</b><small>本方案</small></div>
+      </div>
+
+      <div class="cmp-k c-blue"><svg class="ic"><use href="#i-bot"/></svg>执行主体</div>
+      <div class="cmp-l"><svg class="ic"><use href="#i-users"/></svg>需求 / 架构 / PO / 开发 / 测试等角色 Agent</div>
+      <div class="cmp-r"><svg class="ic"><use href="#i-spark"/></svg>一个原生通用模型，按需加载 Skills</div>
+
+      <div class="cmp-k c-cyan"><svg class="ic"><use href="#i-hub"/></svg>流程控制</div>
+      <div class="cmp-l"><svg class="ic"><use href="#i-hub"/></svg>Orchestrator 编排，阶段自动流转与回退</div>
+      <div class="cmp-r"><svg class="ic"><use href="#i-swap"/></svg>只约定输入 / 输出，任一环节可单独换工具</div>
+
+      <div class="cmp-k c-teal"><svg class="ic"><use href="#i-md"/></svg>文档知识</div>
+      <div class="cmp-l"><svg class="ic"><use href="#i-doc"/></svg>逆向生成代码知识库，详细设计随迭代同步</div>
+      <div class="cmp-r"><svg class="ic"><use href="#i-md"/></svg>只维护稳定的核心文档，细节以代码为准</div>
+
+      <div class="cmp-k c-purple"><svg class="ic"><use href="#i-sliders"/></svg>模型选择</div>
+      <div class="cmp-l na"><svg class="ic"><use href="#i-msg"/></svg>会议中未涉及</div>
+      <div class="cmp-r"><svg class="ic"><use href="#i-sliders"/></svg>按任务风险指定模型 + 思考等级（L1–L4）</div>
+
+      <div class="cmp-k c-amber"><svg class="ic"><use href="#i-target"/></svg>需求与设计</div>
+      <div class="cmp-l"><svg class="ic"><use href="#i-loop"/></svg>下游发现问题可自动退回上游 Agent 修改</div>
+      <div class="cmp-r"><svg class="ic"><use href="#i-lock"/></svg>量化 + 多人评审后冻结，变更只走 CR</div>
+
+      <div class="cmp-k c-green"><svg class="ic"><use href="#i-key"/></svg>维护成本</div>
+      <div class="cmp-l"><svg class="ic"><use href="#i-clock"/></svg>自建 Agent / Skills 需持续维护，编排在单机运行</div>
+      <div class="cmp-r"><svg class="ic"><use href="#i-up"/></svg>随厂商原生能力升级，只维护少量公共 Skills</div>
+    </div>
+    <div class="chips anim" style="--d:2"><span class="lbl" style="--c:var(--green)">值得借鉴</span><span class="chip g">需求 → AC 自动生成 + 人工逐项确认</span><span class="chip g">draft → approved 审批留痕</span><span class="chip g">交付证据对齐 QMS</span><span class="chip g">UT 自动交付 + 人工测试兜底</span><span class="chip g">按需选流程：标准 / 快速 / 原型</span><span class="chip g">同一需求多方案交叉评分</span></div>
+    <div class="take anim" style="--d:3"><svg class="ic"><use href="#i-target"/></svg><span>目标一致（门禁 · 留痕 · 证据），路线不同 —— 试点中<em>用同一需求对比两条路线</em>，以数据决策</span></div>
+  </div>
+</section>
+
+<!-- ============ 总体框架 ============ -->
+<section class="slide" data-title="总体框架">
+  <header class="hd"><div class="kicker"><b>02</b>核心方案</div><h2>总体框架：人定标准，模型执行，核心文档是唯一事实源</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="f16 anim" style="--d:0;display:flex;align-items:center">
+        <svg class="dg" viewBox="0 0 1080 720">
+          <defs>
+            <linearGradient id="g02roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b45309" stop-opacity=".6"/><stop offset="1" stop-color="#b45309" stop-opacity=".14"/></linearGradient>
+            <linearGradient id="g02beam" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+            <linearGradient id="g02slab" x1="0" x2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+          </defs>
+          <g class="fade" style="--d:1">
+            <polygon points="540,6 1050,150 30,150" fill="url(#g02roof)" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/>
+            <text x="540" y="82" text-anchor="middle" font-size="29" class="ta" font-weight="700">人主导决策 · 4 道质量门禁</text>
+            <g font-size="18" class="t">
+              <rect x="-11" y="-11" width="22" height="22" class="gate" transform="translate(330 122) rotate(45)"/><text x="350" y="128">G1 需求</text>
+              <rect x="-11" y="-11" width="22" height="22" class="gate" transform="translate(470 122) rotate(45)"/><text x="490" y="128">G2 设计</text>
+              <rect x="-11" y="-11" width="22" height="22" class="gate" transform="translate(610 122) rotate(45)"/><text x="630" y="128">G3 代码</text>
+              <rect x="-11" y="-11" width="22" height="22" class="gate" transform="translate(750 122) rotate(45)"/><text x="770" y="128">G4 验收</text>
+            </g>
+          </g>
+          <g class="fade" style="--d:2">
+            <rect x="30" y="166" width="1020" height="92" rx="16" fill="url(#g02beam)"/>
+            <use href="#i-spark" x="62" y="188" width="48" height="48" class="u" color="#bfdbfe"/>
+            <text x="540" y="207" text-anchor="middle" class="w" font-size="30">原生通用模型 + 可选 Skills</text>
+            <text x="540" y="238" text-anchor="middle" font-size="17" fill="#dbe4ff">按任务选模型与思考等级 · 不设角色 Agent · 不设总控</text>
+          </g>
+          <g class="fade" style="--d:3">
+            <rect x="65" y="274" width="290" height="284" rx="16" class="nb"/>
+            <circle cx="210" cy="330" r="34" fill="#2563eb"/><use href="#i-book" x="192" y="312" width="36" height="36" class="u" color="#fff"/>
+            <text x="210" y="396" text-anchor="middle" font-size="25" class="t">顶层 WoW</text>
+            <text x="210" y="424" text-anchor="middle" font-size="15" class="tb">WS1 · 任务 ①</text>
+            <g text-anchor="middle" font-size="18"><text x="210" y="468">5 环节 · 4 门禁</text><text x="210" y="500">核心文档 · 质量前置</text><text x="210" y="532">模型与思考等级</text></g>
+          </g>
+          <g class="fade" style="--d:4">
+            <rect x="395" y="274" width="290" height="284" rx="16" class="nt"/>
+            <circle cx="540" cy="330" r="34" fill="#0f766e"/><use href="#i-loop" x="522" y="312" width="36" height="36" class="u" color="#fff"/>
+            <text x="540" y="396" text-anchor="middle" font-size="25" class="t">缺陷闭环</text>
+            <text x="540" y="424" text-anchor="middle" font-size="15" class="tt">WS2 · 任务 ②</text>
+            <g text-anchor="middle" font-size="18"><text x="540" y="468">AI 测试 · 提 Issue</text><text x="540" y="500">修复 PR · 自动复测</text><text x="540" y="532">gh-aw + Playwright</text></g>
+          </g>
+          <g class="fade" style="--d:5">
+            <rect x="725" y="274" width="290" height="284" rx="16" class="np"/>
+            <circle cx="870" cy="330" r="34" fill="#6d28d9"/><use href="#i-shield" x="852" y="312" width="36" height="36" class="u" color="#fff"/>
+            <text x="870" y="396" text-anchor="middle" font-size="25" class="t">单测与安全</text>
+            <text x="870" y="424" text-anchor="middle" font-size="15" class="tp">WS3 · 任务 ③</text>
+            <g text-anchor="middle" font-size="18"><text x="870" y="468">TDD · 质量门禁</text><text x="870" y="500">CodeQL 源码扫描</text><text x="870" y="532">Cybeats SBOM</text></g>
+          </g>
+          <g class="fade" style="--d:6">
+            <rect x="30" y="576" width="1020" height="80" rx="16" fill="url(#g02slab)"/>
+            <use href="#i-md" x="62" y="592" width="48" height="48" class="u" color="#ccfbf1"/>
+            <text x="540" y="612" text-anchor="middle" class="w" font-size="27">核心文档 = 唯一事实源</text>
+            <text x="540" y="641" text-anchor="middle" font-size="17" fill="#ccfbf1">AGENTS.md · 需求 · 架构 · 规范（细节以代码为准）</text>
+            <g font-size="17" text-anchor="middle" class="s">
+              <rect x="40" y="672" width="150" height="40" rx="20" class="n"/><text x="115" y="698">GitHub</text>
+              <rect x="210" y="672" width="150" height="40" rx="20" class="n"/><text x="285" y="698">Copilot</text>
+              <rect x="380" y="672" width="150" height="40" rx="20" class="n"/><text x="455" y="698">gh-aw</text>
+              <rect x="550" y="672" width="150" height="40" rx="20" class="n"/><text x="625" y="698">Playwright</text>
+              <rect x="720" y="672" width="150" height="40" rx="20" class="n"/><text x="795" y="698">CodeQL</text>
+              <rect x="890" y="672" width="150" height="40" rx="20" class="n"/><text x="965" y="698">Cybeats</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="pn f1 c-amber anim" style="--d:2">
+        <div class="pn-h"><svg class="ic"><use href="#i-flag"/></svg>6 条核心原则</div>
+        <div class="pl">
+          <div class="c-blue"><i>01</i><div class="ico"><svg class="ic"><use href="#i-spark"/></svg></div><div><b>原生模型 + 可选 Skills</b><span>Native Model, No Role Agents</span></div></div>
+          <div class="c-purple"><i>02</i><div class="ico"><svg class="ic"><use href="#i-sliders"/></svg></div><div><b>选对模型与思考等级</b><span>Right Model, Right Effort</span></div></div>
+          <div class="c-cyan"><i>03</i><div class="ico"><svg class="ic"><use href="#i-swap"/></svg></div><div><b>去中心化 · 可替换</b><span>Contracts, Not Orchestrator</span></div></div>
+          <div class="c-teal"><i>04</i><div class="ico"><svg class="ic"><use href="#i-md"/></svg></div><div><b>少而稳的核心文档</b><span>Minimal, Stable Docs</span></div></div>
+          <div class="c-green"><i>05</i><div class="ico"><svg class="ic"><use href="#i-lock"/></svg></div><div><b>质量前置 · 标准冻结</b><span>Quality First, Frozen Baseline</span></div></div>
+          <div class="c-amber"><i>06</i><div class="ico"><svg class="ic"><use href="#i-user"/></svg></div><div><b>人在门禁做决策</b><span>Human-gated Decisions</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chips anim" style="--d:4"><span class="lbl" style="color:var(--faint)">借鉴</span><span class="chip k">GitHub Spec Kit · 规格驱动</span><span class="chip k">GitHub Agentic Workflows · gh-aw</span><span class="chip k">OpenAI / Anthropic Agent 指南</span><span class="chip k">DCP 研发流程与门禁</span><span class="note" style="margin-left:auto">范围：需求 → 最终测试验收</span></div>
+  </div>
+</section>
+
+<!-- ============ 去中心化：5 个环节，只约定输入 / 输出 ============ -->
+<section class="slide" data-title="去中心化：只约定输入 / 输出">
+  <header class="hd"><div class="kicker"><b>02</b>核心方案 · 流程</div><h2>去中心化：5 个环节只约定输入 / 输出，<em>不要总控</em></h2></header>
+  <div class="bd">
+    <div class="grow anim" style="--d:0;display:flex;align-items:center">
+      <svg class="dg" viewBox="0 0 1740 648">
+        <g class="fade" style="--d:1">
+          <rect x="0" y="0" width="300" height="432" rx="20" class="nb"/>
+          <circle cx="52" cy="56" r="32" fill="#2563eb"/><use href="#i-users" x="35" y="39" width="34" height="34" class="u" color="#fff"/>
+          <text x="100" y="46" font-size="15" class="f num">01</text><text x="100" y="78" font-size="29" class="t">需求</text>
+          <text x="24" y="134" font-size="15" class="f">输入</text>
+          <rect x="20" y="146" width="260" height="46" rx="12" class="n"/><text x="150" y="176" text-anchor="middle" font-size="18" class="s">临床需求 · 用户故事</text>
+          <text x="24" y="228" font-size="15" class="f">产出</text>
+          <rect x="20" y="240" width="260" height="74" rx="12" fill="rgba(255,255,255,.05)" stroke="#5b9bff" stroke-width="2"/>
+          <text x="150" y="271" text-anchor="middle" font-size="20" class="t">PRD + 量化验收标准</text><text x="150" y="299" text-anchor="middle" font-size="15" class="tb mono">PRODUCT_REQUIREMENTS.md</text>
+          <line x1="20" y1="340" x2="280" y2="340" stroke="rgba(255,255,255,.1)"/>
+          <use href="#i-swap" x="22" y="356" width="22" height="22" class="u" color="#97a3b6"/><text x="52" y="373" font-size="15" class="f">可替换工具</text>
+          <text x="24" y="408" font-size="17" class="s">Copilot · Claude · 任意 Chat</text>
+        </g>
+        <g class="fade" style="--d:2">
+          <rect x="360" y="0" width="300" height="432" rx="20" class="nc"/>
+          <circle cx="412" cy="56" r="32" fill="#0e7490"/><use href="#i-layers" x="395" y="39" width="34" height="34" class="u" color="#fff"/>
+          <text x="460" y="46" font-size="15" class="f num">02</text><text x="460" y="78" font-size="29" class="t">设计</text>
+          <text x="384" y="134" font-size="15" class="f">输入</text>
+          <rect x="380" y="146" width="260" height="46" rx="12" class="n"/><text x="510" y="176" text-anchor="middle" font-size="18" class="s">已批准的需求</text>
+          <text x="384" y="228" font-size="15" class="f">产出</text>
+          <rect x="380" y="240" width="260" height="74" rx="12" fill="rgba(255,255,255,.05)" stroke="#38d5f0" stroke-width="2"/>
+          <text x="510" y="271" text-anchor="middle" font-size="20" class="t">架构 · ADR · 接口契约</text><text x="510" y="299" text-anchor="middle" font-size="15" class="tc mono">ARCHITECTURE.md · adr/</text>
+          <line x1="380" y1="340" x2="640" y2="340" stroke="rgba(255,255,255,.1)"/>
+          <use href="#i-swap" x="382" y="356" width="22" height="22" class="u" color="#97a3b6"/><text x="412" y="373" font-size="15" class="f">可替换工具</text>
+          <text x="384" y="408" font-size="17" class="s">旗舰推理模型 · 建模工具</text>
+        </g>
+        <g class="fade" style="--d:3">
+          <rect x="720" y="0" width="300" height="432" rx="20" class="nt"/>
+          <circle cx="772" cy="56" r="32" fill="#0f766e"/><use href="#i-code" x="755" y="39" width="34" height="34" class="u" color="#fff"/>
+          <text x="820" y="46" font-size="15" class="f num">03</text><text x="820" y="78" font-size="29" class="t">开发</text>
+          <text x="744" y="134" font-size="15" class="f">输入</text>
+          <rect x="740" y="146" width="260" height="46" rx="12" class="n"/><text x="870" y="176" text-anchor="middle" font-size="18" class="s">需求 + 架构 + Issue</text>
+          <text x="744" y="228" font-size="15" class="f">产出</text>
+          <rect x="740" y="240" width="260" height="74" rx="12" fill="rgba(255,255,255,.05)" stroke="#34d3bd" stroke-width="2"/>
+          <text x="870" y="271" text-anchor="middle" font-size="20" class="t">代码 + 单测 + PR</text><text x="870" y="299" text-anchor="middle" font-size="15" class="tt mono">src/ · tests/</text>
+          <line x1="740" y1="340" x2="1000" y2="340" stroke="rgba(255,255,255,.1)"/>
+          <use href="#i-swap" x="742" y="356" width="22" height="22" class="u" color="#97a3b6"/><text x="772" y="373" font-size="15" class="f">可替换工具</text>
+          <text x="744" y="408" font-size="17" class="s">Copilot · Claude Code · Codex</text>
+        </g>
+        <g class="fade" style="--d:4">
+          <rect x="1080" y="0" width="300" height="432" rx="20" class="np"/>
+          <circle cx="1132" cy="56" r="32" fill="#6d28d9"/><use href="#i-bug" x="1115" y="39" width="34" height="34" class="u" color="#fff"/>
+          <text x="1180" y="46" font-size="15" class="f num">04</text><text x="1180" y="78" font-size="29" class="t">测试</text>
+          <text x="1104" y="134" font-size="15" class="f">输入</text>
+          <rect x="1100" y="146" width="260" height="46" rx="12" class="n"/><text x="1230" y="176" text-anchor="middle" font-size="18" class="s">验收标准 + 构建版本</text>
+          <text x="1104" y="228" font-size="15" class="f">产出</text>
+          <rect x="1100" y="240" width="260" height="74" rx="12" fill="rgba(255,255,255,.05)" stroke="#a78bfa" stroke-width="2"/>
+          <text x="1230" y="271" text-anchor="middle" font-size="20" class="t">测试报告 + Bug Issue</text><text x="1230" y="299" text-anchor="middle" font-size="15" class="tp mono">Issues · CI 结果</text>
+          <line x1="1100" y1="340" x2="1360" y2="340" stroke="rgba(255,255,255,.1)"/>
+          <use href="#i-swap" x="1102" y="356" width="22" height="22" class="u" color="#97a3b6"/><text x="1132" y="373" font-size="15" class="f">可替换工具</text>
+          <text x="1104" y="408" font-size="17" class="s">gh-aw · Playwright · CodeQL</text>
+        </g>
+        <g class="fade" style="--d:5">
+          <rect x="1440" y="0" width="300" height="432" rx="20" class="ng"/>
+          <circle cx="1492" cy="56" r="32" fill="#15803d"/><use href="#i-md" x="1475" y="39" width="34" height="34" class="u" color="#fff"/>
+          <text x="1540" y="46" font-size="15" class="f num">05</text><text x="1540" y="78" font-size="29" class="t">文档</text>
+          <text x="1464" y="134" font-size="15" class="f">输入</text>
+          <rect x="1460" y="146" width="260" height="46" rx="12" class="n"/><text x="1590" y="176" text-anchor="middle" font-size="18" class="s">已合并代码 + 测试证据</text>
+          <text x="1464" y="228" font-size="15" class="f">产出</text>
+          <rect x="1460" y="240" width="260" height="74" rx="12" fill="rgba(255,255,255,.05)" stroke="#4ade80" stroke-width="2"/>
+          <text x="1590" y="271" text-anchor="middle" font-size="20" class="t">核心文档 + 合规证据</text><text x="1590" y="299" text-anchor="middle" font-size="15" class="tg mono">只改受影响的核心文档</text>
+          <line x1="1460" y1="340" x2="1720" y2="340" stroke="rgba(255,255,255,.1)"/>
+          <use href="#i-swap" x="1462" y="356" width="22" height="22" class="u" color="#97a3b6"/><text x="1492" y="373" font-size="15" class="f">可替换工具</text>
+          <text x="1464" y="408" font-size="17" class="s">Copilot · 文档模板</text>
+        </g>
+        <g class="fade" style="--d:6">
+          <g fill="#6b778b"><path d="M318 266l18 11-18 11z"/><path d="M678 266l18 11-18 11z"/><path d="M1038 266l18 11-18 11z"/><path d="M1398 266l18 11-18 11z"/></g>
+          <g stroke="#7a89a3" stroke-width="2" stroke-dasharray="4 5"><path d="M150 432V552"/><path d="M510 432V552"/><path d="M870 432V552"/><path d="M1230 432V552"/><path d="M1590 432V552"/></g>
+          <g font-size="16" font-weight="800" text-anchor="middle">
+            <rect x="-21" y="-21" width="42" height="42" rx="4" class="gate" transform="translate(150 492) rotate(45)"/><text x="150" y="498" fill="#1f1300">G1</text>
+            <rect x="-21" y="-21" width="42" height="42" rx="4" class="gate" transform="translate(510 492) rotate(45)"/><text x="510" y="498" fill="#1f1300">G2</text>
+            <rect x="-21" y="-21" width="42" height="42" rx="4" class="gate" transform="translate(870 492) rotate(45)"/><text x="870" y="498" fill="#1f1300">G3</text>
+            <rect x="-21" y="-21" width="42" height="42" rx="4" class="gate" transform="translate(1230 492) rotate(45)"/><text x="1230" y="498" fill="#1f1300">G4</text>
+          </g>
+          <circle cx="1590" cy="492" r="15" class="ng"/><use href="#i-check" x="1579" y="481" width="22" height="22" class="u" color="#4ade80"/>
+          <g font-size="18" class="ta" font-weight="700">
+            <text x="186" y="487">需求评审</text><text x="186" y="511" font-size="15" class="s" font-weight="400">多人评审 · 冻结 v1.0</text>
+            <text x="546" y="487">架构评审</text><text x="546" y="511" font-size="15" class="s" font-weight="400">多人评审 · 冻结 v1.0</text>
+            <text x="906" y="487">PR 审核</text><text x="906" y="511" font-size="15" class="s" font-weight="400">CI + Reviewer</text>
+            <text x="1266" y="487">测试验收</text><text x="1266" y="511" font-size="15" class="s" font-weight="400">QA · 临床专家</text>
+          </g>
+          <text x="1616" y="498" font-size="17" class="tg">随 PR 审核</text>
+        </g>
+        <g class="fade" style="--d:7">
+          <rect x="0" y="556" width="1740" height="88" rx="18" fill="rgba(52,211,189,.1)" stroke="rgba(52,211,189,.45)" stroke-width="1.6"/>
+          <circle cx="54" cy="600" r="29" fill="#0f766e"/><use href="#i-git" x="37" y="583" width="34" height="34" class="u" color="#fff"/>
+          <text x="102" y="592" font-size="25" class="t">Git 仓库 = 唯一的交接面</text>
+          <text x="102" y="622" font-size="17" class="s">各环节从仓库读输入、向仓库写产出：Markdown · 代码 · Issue · PR · 标签</text>
+          <g transform="translate(1270 576)">
+            <rect x="0" y="0" width="450" height="48" rx="24" fill="rgba(248,113,113,.1)" stroke="rgba(248,113,113,.5)"/>
+            <circle cx="30" cy="24" r="15" fill="none" stroke="#f87171" stroke-width="2"/><use href="#i-hub" x="20" y="14" width="20" height="20" class="u" color="#f87171"/><path d="M19 13l22 22" stroke="#f87171" stroke-width="2.4"/>
+            <text x="58" y="31" font-size="19" class="tr" font-weight="700">无中心编排器 · 无聊天上下文交接</text>
+          </g>
+        </g>
+      </svg>
+  </div>
+    <div class="take anim" style="--d:5"><svg class="ic"><use href="#i-swap"/></svg><span>AI 工具更新太快：环节之间松耦合，出现更好的工具时，<em>只替换一个环节</em>，其余不受影响</span></div>
+  </div>
+</section>
+
+</div></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 现状与挑战 · Agentic AI Engineering Framework</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- ============ 现状：原型快 ≠ 交付快 ============ -->
+<section class="slide" data-title="现状：原型快 ≠ 交付快">
+  <header class="hd"><div class="kicker r"><b>01</b>现状与挑战</div><h2>AI 写代码变快了，但交付没有变快</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f16 c-red anim" style="--d:0">
+        <div class="pn-h"><span class="chip r">教训 ①</span>原型快 ≠ 交付快<small>过往项目</small></div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 1000 440">
+            <defs><linearGradient id="g01r" x1="0" x2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient></defs>
+            <line x1="100" y1="78" x2="880" y2="78" class="track"/>
+            <g class="fade" style="--d:1">
+              <circle cx="100" cy="78" r="40" class="nb"/><use href="#i-zap" x="80" y="58" width="40" height="40" class="u" color="#5b9bff"/>
+              <text x="100" y="154" text-anchor="middle" font-size="24" class="t">数周</text>
+              <text x="100" y="183" text-anchor="middle" font-size="17" class="s">AI 做出原型</text>
+              <line x1="100" y1="200" x2="100" y2="260" class="l dash"/>
+            </g>
+            <g class="fade" style="--d:2">
+              <circle cx="360" cy="78" r="40" class="nr"/><use href="#i-users" x="340" y="58" width="40" height="40" class="u" color="#f87171"/>
+              <text x="360" y="154" text-anchor="middle" font-size="24" class="t">专家评审</text>
+              <text x="360" y="183" text-anchor="middle" font-size="17" class="s">多处不满足临床需求</text>
+              <line x1="360" y1="200" x2="360" y2="260" class="l dash"/>
+            </g>
+            <g class="fade" style="--d:3">
+              <circle cx="620" cy="78" r="40" class="nr"/><use href="#i-bug" x="600" y="58" width="40" height="40" class="u" color="#f87171"/>
+              <text x="620" y="154" text-anchor="middle" font-size="24" class="t">测试阶段</text>
+              <text x="620" y="183" text-anchor="middle" font-size="17" class="s">暴露数百个问题</text>
+              <line x1="620" y1="200" x2="620" y2="260" class="l dash"/>
+            </g>
+            <g class="fade" style="--d:4">
+              <circle cx="880" cy="78" r="40" class="nr"/><use href="#i-clock" x="860" y="58" width="40" height="40" class="u" color="#f87171"/>
+              <text x="880" y="154" text-anchor="middle" font-size="24" class="t">2 个多月</text>
+              <text x="880" y="183" text-anchor="middle" font-size="17" class="s">多人集中修复</text>
+              <line x1="880" y1="200" x2="880" y2="260" class="l dash"/>
+            </g>
+            <rect x="0" y="266" width="1000" height="100" rx="16" fill="url(#g01r)"/>
+            <path d="M16 266h184v100H16a16 16 0 0 1-16-16V282a16 16 0 0 1 16-16z" fill="#2563eb"/>
+            <text x="100" y="318" text-anchor="middle" class="w num" font-size="48">20%</text>
+            <text x="100" y="350" text-anchor="middle" font-size="16" fill="#dbeafe">AI 快速完成</text>
+            <text x="600" y="318" text-anchor="middle" class="w num" font-size="48">80%</text>
+            <text x="600" y="350" text-anchor="middle" font-size="16" fill="#fee2e2">评审偏差 · 数百个问题 · 多人返工</text>
+            <text x="500" y="420" text-anchor="middle" font-size="19" class="ta">需求未经临床专家确认就交给 AI 加速 —— 速度越快，偏差放大得越快</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pn f1 c-amber anim" style="--d:1">
+        <div class="pn-h"><span class="chip a">教训 ②</span>文档越多 ≠ 越好</div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 600 440">
+            <g class="fade" style="--d:2">
+              <g transform="translate(150 250) rotate(-20) translate(-45 -150)"><path d="M0 0h62l28 28v92H0z" fill="#121a28" stroke="#3a4860" stroke-width="2"/></g>
+              <g transform="translate(150 250) rotate(-10) translate(-45 -150)"><path d="M0 0h62l28 28v92H0z" fill="#141d2d" stroke="#46556f" stroke-width="2"/></g>
+              <g transform="translate(150 250) rotate(10) translate(-45 -150)"><path d="M0 0h62l28 28v92H0z" fill="#141d2d" stroke="#46556f" stroke-width="2"/></g>
+              <g transform="translate(150 250) rotate(20) translate(-45 -150)"><path d="M0 0h62l28 28v92H0z" fill="#121a28" stroke="#3a4860" stroke-width="2"/></g>
+              <g transform="translate(105 100)"><path d="M0 0h62l28 28v92H0z" fill="#1a2335" stroke="#fbbf24" stroke-width="2.2"/><path d="M62 0v28h28" fill="none" stroke="#fbbf24" stroke-width="2.2"/><path d="M14 50h60M14 66h60M14 82h42" stroke="#5d6b84" stroke-width="3" stroke-linecap="round"/></g>
+              <text x="150" y="300" text-anchor="middle" class="num" font-size="76" fill="#fbbf24">~100</text>
+              <text x="150" y="338" text-anchor="middle" font-size="19" class="s">份 AI 生成的 Markdown</text>
+            </g>
+            <g class="fade" style="--d:3">
+              <rect x="320" y="40" width="280" height="76" rx="14" class="n"/><use href="#i-users" x="338" y="59" width="38" height="38" class="u" color="#97a3b6"/><text x="390" y="86" font-size="19" class="t">设计在会议中调整</text>
+              <line x1="460" y1="116" x2="460" y2="146" class="l" marker-end="url(#ah)"/>
+              <rect x="320" y="150" width="280" height="76" rx="14" class="na"/><use href="#i-doc" x="338" y="169" width="38" height="38" class="u" color="#fbbf24"/><text x="390" y="196" font-size="19" class="t">文档没有同步更新</text>
+              <line x1="460" y1="226" x2="460" y2="256" class="l" marker-end="url(#ah)"/>
+              <rect x="320" y="260" width="280" height="76" rx="14" class="nr"/><use href="#i-code" x="338" y="279" width="38" height="38" class="u" color="#f87171"/><text x="390" y="306" font-size="19" class="t">AI 按过时设计写代码</text>
+            </g>
+            <text x="300" y="420" text-anchor="middle" font-size="19" class="ta">没有 Owner 与生命周期，AI 分不清哪份有效</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="grid g5">
+      <div class="tile c-red anim" style="--d:2"><div class="ico"><svg class="ic"><use href="#i-loop"/></svg></div><div><b>质量返工</b><span>需求未经专家验证就开发</span></div></div>
+      <div class="tile c-amber anim" style="--d:3"><div class="ico"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>测试盲区</b><span>UI 与主观体验靠肉眼</span></div></div>
+      <div class="tile c-purple anim" style="--d:4"><div class="ico"><svg class="ic"><use href="#i-sliders"/></svg></div><div><b>能力参差</b><span>模型与推理强度随意选</span></div></div>
+      <div class="tile c-cyan anim" style="--d:5"><div class="ico"><svg class="ic"><use href="#i-users"/></svg></div><div><b>协作割裂</b><span>各用各的提示词与上下文</span></div></div>
+      <div class="tile c-blue anim" style="--d:6"><div class="ico"><svg class="ic"><use href="#i-doc"/></svg></div><div><b>文档失真</b><span>过时 Markdown 误导模型</span></div></div>
+    </div>
+    <div class="take hero anim" style="--d:7"><svg class="ic"><use href="#i-target"/></svg><span>我们需要的不是“更多的 AI”，而是<em>“工程化的 AI”</em></span><small>根因：AI 被当作个人工具，没有纳入团队工程体系</small></div>
+  </div>
+</section>
+
+<!-- ============ 瓶颈转移与成功标准 ============ -->
+<section class="slide" data-title="瓶颈转移与成功标准">
+  <header class="hd"><div class="kicker r"><b>01</b>现状与挑战</div><h2>瓶颈转移：从“写代码”变成“定需求、做验证”</h2></header>
+  <div class="bd">
+    <div class="row grow">
+      <div class="pn f1 c-purple anim" style="--d:0">
+        <div class="pn-h"><svg class="ic"><use href="#i-zap"/></svg>AI 是放大器</div>
+        <div class="pn-v">
+          <svg class="dg" viewBox="0 0 700 320">
+            <defs>
+              <linearGradient id="g01g" x1="0" x2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".55"/><stop offset="1" stop-color="#4ade80" stop-opacity=".08"/></linearGradient>
+              <linearGradient id="g01b" x1="0" x2="1"><stop offset="0" stop-color="#f87171" stop-opacity=".55"/><stop offset="1" stop-color="#f87171" stop-opacity=".08"/></linearGradient>
+            </defs>
+            <g class="fade" style="--d:1">
+              <rect x="0" y="30" width="200" height="84" rx="14" class="ng"/>
+              <use href="#i-check" x="14" y="53" width="36" height="36" class="u" color="#4ade80"/>
+              <text x="58" y="66" font-size="20" class="t">好的需求</text><text x="58" y="94" font-size="20" class="t">与架构</text>
+              <line x1="200" y1="72" x2="250" y2="72" class="lg" marker-end="url(#ahg)"/>
+              <polygon points="256,18 256,126 362,72" fill="#1e3a8a" stroke="#5b9bff" stroke-width="2"/>
+              <text x="292" y="82" class="w" font-size="27">AI</text>
+              <polygon points="362,72 700,14 700,130" fill="url(#g01g)"/>
+              <text x="560" y="82" text-anchor="middle" font-size="26" class="tg" font-weight="700">加速兑现价值</text>
+            </g>
+            <g class="fade" style="--d:2">
+              <rect x="0" y="200" width="200" height="84" rx="14" class="nr"/>
+              <use href="#i-x" x="14" y="223" width="36" height="36" class="u" color="#f87171"/>
+              <text x="58" y="236" font-size="20" class="t">错误的需求</text><text x="58" y="264" font-size="20" class="t">与架构</text>
+              <line x1="200" y1="242" x2="250" y2="242" class="lr" style="stroke-dasharray:none" marker-end="url(#ahr)"/>
+              <polygon points="256,188 256,296 362,242" fill="#1e3a8a" stroke="#5b9bff" stroke-width="2"/>
+              <text x="292" y="252" class="w" font-size="27">AI</text>
+              <polygon points="362,242 700,184 700,300" fill="url(#g01b)"/>
+              <text x="560" y="252" text-anchor="middle" font-size="26" class="tr" font-weight="700">加速放大错误</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lbl" style="--c:var(--purple)">人的新角色</div>
+        <div class="grid g4">
+          <div class="tile v sm c-purple anim" style="--d:3"><div class="ico"><svg class="ic"><use href="#i-compass"/></svg></div><b>定方向</b><span>产品方向与取舍</span></div>
+          <div class="tile v sm c-purple anim" style="--d:4"><div class="ico"><svg class="ic"><use href="#i-target"/></svg></div><b>做决策</b><span>架构与关键技术</span></div>
+          <div class="tile v sm c-purple anim" style="--d:5"><div class="ico"><svg class="ic"><use href="#i-ruler"/></svg></div><b>立标准</b><span>可量化的验收标准</span></div>
+          <div class="tile v sm c-purple anim" style="--d:6"><div class="ico"><svg class="ic"><use href="#i-eye"/></svg></div><b>审结果</b><span>独立审核 AI 产出</span></div>
+        </div>
+      </div>
+      <div class="pn f13 c-blue anim" style="--d:1">
+        <div class="pn-h"><svg class="ic"><use href="#i-chart"/></svg>衡量端到端交付，而不是代码生成速度<small>假设数据 · 仅示意</small></div>
+        <div class="legend"><span><i style="background:#2563eb"></i>需求与设计</span><span><i style="background:#0891b2"></i>代码开发</span><span><i style="background:#7c3aed"></i>测试验证</span><span><i style="background:#dc2626"></i>缺陷返工</span></div>
+        <div class="bars">
+          <div class="br"><div class="br-l">传统研发</div><div class="br-w"><div class="bar" style="--t:100;--d:0"><i style="flex:15;background:#2563eb">15</i><i style="flex:45;background:#0891b2">45</i><i style="flex:25;background:#7c3aed">25</i><i style="flex:15;background:#dc2626">15</i></div><span class="br-t">100</span></div></div>
+          <div class="br"><div class="br-l">无约束 AI</div><div class="br-w"><div class="bar" style="--t:100;--d:1"><i style="flex:5;background:#2563eb">5</i><i style="flex:15;background:#0891b2">15</i><i style="flex:30;background:#7c3aed">30</i><i style="flex:50;background:#dc2626">50</i></div><span class="br-t">100</span></div><div class="br-n">前 20% 很快，后 80% 耗在测试与返工</div></div>
+          <div class="br"><div class="br-l">工程化 AI</div><div class="br-w"><div class="bar" style="--t:70;--d:2"><i style="flex:20;background:#2563eb">20</i><i style="flex:25;background:#0891b2">25</i><i style="flex:15;background:#7c3aed">15</i><i style="flex:10;background:#dc2626">10</i></div><span class="br-t good">70</span></div><div class="br-n good">前期多投入需求与设计，总投入约降 30%</div></div>
+        </div>
+        <div class="lbl">4 项成功标准</div>
+        <div class="grid g4">
+          <div class="tile sm c-teal"><div class="ico"><svg class="ic"><use href="#i-down"/></svg></div><div><b>验收周期</b><span>需求 → 最终验收</span></div></div>
+          <div class="tile sm c-teal"><div class="ico"><svg class="ic"><use href="#i-down"/></svg></div><div><b>人工投入</b><span>含返工的总工时</span></div></div>
+          <div class="tile sm c-green"><div class="ico"><svg class="ic"><use href="#i-up"/></svg></div><div><b>首次通过率</b><span>首次验收即通过</span></div></div>
+          <div class="tile sm c-teal"><div class="ico"><svg class="ic"><use href="#i-down"/></svg></div><div><b>返工比例</b><span>返工工时占比</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="take anim" style="--d:4"><svg class="ic"><use href="#i-alert"/></svg><span>AI 执行越快，错误需求的扩散就越快 —— <em>“地基”和“标准”</em>比以往任何时候都重要</span></div>
+  </div>
+</section>
+
+</div></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>
